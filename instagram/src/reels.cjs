@@ -85,7 +85,46 @@ const reel2 = doc(r2dur, [
     box(1000, A(19.4, 'fade', `<div class="mono" style="font-size:42px;color:${C.mute}">${cfg.handle}</div>`)) + catsBottom(19.6)),
 ].join(''));
 
-const reels = { r1: { html: reel1, dur: r1dur, name: 'reel-1-apps-venta' }, r2: { html: reel2, dur: r2dur, name: 'reel-2-necesitas-app' } };
+
+// ───────── Reel 3 · el error de los millones (MVP) ─────────
+const r3dur = 20;
+const all = ['Login', 'Chat', 'Pagos', 'Mapa', 'Puntos', 'Reseñas', 'Cupones', 'Tienda', 'Agenda', 'Perfil', 'Ranking', 'Blog'];
+const reel3 = doc(r3dur, [
+  scene(0, 3.2, wm(false) + box(520, words(0.1, 'El error que hace perder millones en una app.', 120, 0.12)) +
+    box(1200, A(1.8, 'fade', `<div class="mono" style="font-size:36px;color:${C.mute}">// lo vemos todo el tiempo</div>`))),
+  scene(3.2, 7, wm(false) + box(380, A(3.25, 'up', lab('el error'))) + box(460, A(3.35, 'up', h('Querer todo<br>desde el día 1.', 110))) +
+    box(820, `<div style="display:flex;flex-wrap:wrap;gap:16px">${all.map((t, k) => A(3.9 + k * 0.17, 'pop', `<span class="pill o" style="font-size:36px">${t}</span>`, '', 0.35)).join('')}</div>`) +
+    box(1300, A(6, 'fade', `<div class="mono" style="font-size:38px;color:${C.pink}">= meses de desarrollo y millones</div>`))),
+  scene(7, 10.4, `<div class="abs" style="inset:0;display:grid;place-items:center;text-align:center;padding:0 90px">${A(7.05, 'pop', h('Y al final la gente usa 2 funciones.', 120, 'color:#fff'))}</div>`, C.pink, '#fff'),
+  scene(10.4, 14.6, wm(false) + box(380, A(10.45, 'up', lab('lo que conviene'))) + box(460, A(10.55, 'up', h('Una versión mínima <span style="color:' + C.pink + '">de verdad</span>.', 110))) +
+    box(860, `<div style="display:flex;flex-wrap:wrap;gap:16px">${['Login', 'Pedidos', 'Avisos'].map((t, k) => A(11.3 + k * 0.25, 'pop', `<span class="pill k" style="font-size:40px">${t}</span>`, '', 0.4)).join('')}</div>`) +
+    box(1060, A(12.4, 'up', `<div class="body" style="font-size:44px">Lo justo para resolver el problema principal. Después creces con lo que tus usuarios piden.</div>`))),
+  scene(14.6, 17.4, wm(true) + box(560, A(14.7, 'up', h('Menos plata.<br>Menos tiempo.<br><span style="color:' + C.pink + '">Más ventas.</span>', 130, 'color:#fff'))), C.ink, '#fff'),
+  scene(17.4, r3dur, wm(false) + box(460, A(17.5, 'up', h('Escribe <span style="color:' + C.pink + '">APP</span>', 150))) +
+    box(660, A(17.9, 'up', `<div class="body" style="font-size:48px">y armamos juntos la versión mínima de tu idea.</div>`)) +
+    box(900, A(18.3, 'fade', `<div class="mono" style="font-size:42px;color:${C.mute}">${cfg.handle}</div>`)) + catsBottom(18.4)),
+].join(''));
+
+// ───────── Reel 4 · costos ocultos ─────────
+const r4dur = 21;
+const hidden = [['brand-apple', 'Apple cobra todos los años', 'Si no renuevas la cuenta, tu app sale de la App Store.'], ['server', 'Los servidores crecen contigo', 'Parten gratis, pero suben con el uso.'], ['tool', 'La mantención no es opcional', 'Android e iPhone cambian cada año. Calcula 15% a 20% anual.'], ['clock', 'Las tiendas revisan tu app', 'Apple puede rechazarla. Hay que contar con ese tiempo.']];
+const reel4 = doc(r4dur, [
+  scene(0, 3, wm(false) + box(520, words(0.1, 'Lo que nadie te dice antes de hacer una app.', 124, 0.12)) +
+    box(1200, A(1.8, 'fade', `<div class="mono" style="font-size:36px;color:${C.mute}">// 4 costos que casi nadie cotiza</div>`))),
+  ...hidden.map(([ic, a, b], k) => {
+    const s = 3 + k * 3.3, e = s + 3.3;
+    return scene(s, e, wm(k % 2 === 1) + box(400, A(s + 0.05, 'pop', `<div class="h" style="font-size:280px;color:${C.pink};line-height:.8">0${k + 1}</div>`)) +
+      `<div class="abs" style="right:90px;top:420px">${A(s + 0.2, 'fade', icon(ic, 190, k % 2 ? '#fff' : C.ink, 1.3))}</div>` +
+      box(760, words(s + 0.25, a, 100, 0.08, k % 2 ? 'color:#fff' : '')) +
+      box(1150, A(s + 1.2, 'up', `<div class="body" style="font-size:44px">${b}</div>`)), k % 2 ? C.ink : '#fff', k % 2 ? '#fff' : C.ink);
+  }),
+  scene(16.2, 18.6, `<div class="abs" style="inset:0;display:grid;place-items:center;text-align:center;padding:0 90px">${A(16.25, 'pop', h('Nosotros te los decimos <u style="text-decoration-thickness:12px;text-underline-offset:16px">antes</u> de empezar.', 112, 'color:#fff'))}</div>`, C.pink, '#fff'),
+  scene(18.6, r4dur, wm(false) + box(460, A(18.7, 'up', `<div style="display:flex;align-items:center;gap:26px">${icon('bookmark', 110, C.pink, 1.8)}${h('Guárdalo.', 150)}</div>`)) +
+    box(720, A(19.1, 'up', `<div class="body" style="font-size:48px">Y si quieres una cotización sin letra chica, escribe APP.</div>`)) +
+    box(1000, A(19.5, 'fade', `<div class="mono" style="font-size:42px;color:${C.mute}">${cfg.handle}</div>`)) + catsBottom(19.6)),
+].join(''));
+
+const reels = { r1: { html: reel1, dur: r1dur, name: 'reel-1-apps-venta' }, r2: { html: reel2, dur: r2dur, name: 'reel-2-necesitas-app' }, r3: { html: reel3, dur: r3dur, name: 'reel-3-error-millones' }, r4: { html: reel4, dur: r4dur, name: 'reel-4-costos-ocultos' } };
 
 (async () => {
   const which = process.argv[2] ? [process.argv[2]] : Object.keys(reels);

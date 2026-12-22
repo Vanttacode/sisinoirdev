@@ -22,6 +22,8 @@ const hls = [['apps', 'Apps'], ['web', 'Web'], ['software', 'Software'], ['ia', 
 const reels = [
   ['reel-1-apps-venta', 'Reel 1 · Venta', 'Tu competencia ya está en el celular de tus clientes.', '18 s', 'Gancho de miedo a quedarse atrás → funciones → Android + iPhone → precio desde → CTA "escribe APP".', 'Tu competencia ya está ahí. ¿Y tú? 📱 Apps Android + iPhone desde $459.990 + IVA. Escribe APP por DM.'],
   ['reel-2-necesitas-app', 'Reel 2 · Informativo', 'No siempre necesitas una app.', '21 s', 'Un estudio de apps diciendo que no siempre hace falta una: rompe la expectativa. Tres preguntas → web app como alternativa → CTA guardar.', 'Un estudio de apps diciéndote que no siempre necesitas una app 🙃 Hazte estas 3 preguntas antes de gastar. Guárdalo 🔖'],
+  ['reel-3-error-millones', 'Reel 3 · Informativo + venta', 'El error que hace perder millones en una app.', '20 s', 'Querer todo desde el día 1 contra la versión mínima. Vende el MVP sin decir "MVP".', 'El error más caro al hacer una app: querer todo desde el día 1 💸 Parte con lo mínimo, aprende de tus usuarios y crece con ellos. Escribe APP.'],
+  ['reel-4-costos-ocultos', 'Reel 4 · Informativo', 'Lo que nadie te dice antes de hacer una app.', '21 s', 'Cuatro costos que casi nadie cotiza. Posiciona a Sisinoir como el estudio transparente.', '4 costos que casi nadie te cotiza cuando haces una app 👀 Guárdalo antes de pedir presupuesto. Y si quieres uno sin letra chica, escribe APP.'],
 ];
 const comp = [
   ['2x3.cl / ANSWERWEB', 'https://www.2x3.cl/p/precios-desarrollo-aplicacion-movil', 'Apps, web, software, SEO, ciberseguridad', 'Publica rangos de precio: $2 a $10 millones por app'],
@@ -131,8 +133,8 @@ footer{padding:36px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;
   <div>
     <span class="tag"><i>{</i>kit de lanzamiento · instagram<i>}</i><span class="e"><b></b><b></b></span></span>
     <h1 style="margin-top:22px">Diseñamos y programamos <em>apps</em>, webs y software.</h1>
-    <p class="lede">La marca que reemplaza a Vantta Code: más blanca, más seria, más simple. Incluye 12 publicaciones con sus textos, 2 reels, historias, destacados, foto de perfil y el calendario del primer mes. Las apps móviles van primero.</p>
-    <div class="stats"><div>12<span>publicaciones</span></div><div>${imgs.filter((f) => /^p\d/.test(f)).length}<span>láminas</span></div><div>2<span>reels</span></div><div>${stories.length}<span>historias</span></div></div>
+    <p class="lede">La marca que reemplaza a Vantta Code: más blanca, más seria, más simple. Incluye 12 publicaciones con sus textos, ${reels.length} reels, historias, destacados, foto de perfil y el calendario del primer mes. Las apps móviles van primero.</p>
+    <div class="stats"><div>12<span>publicaciones</span></div><div>${imgs.filter((f) => /^p\d/.test(f)).length}<span>láminas</span></div><div>${reels.length}<span>reels</span></div><div>${stories.length}<span>historias</span></div></div>
   </div>
   <div class="phone"><div class="screen">
     <div class="ph"><img src="img/foto-perfil.webp" alt="Foto de perfil: los dos gatos"><div class="n"><div><b>12</b>posts</div><div><b>0</b>seguidores</div><div><b>0</b>seguidos</div></div></div>
@@ -173,7 +175,7 @@ Apps Android + iPhone desde ${clp(SV.apps.desde)}
 
 <section class="band ink" id="reels"><div class="in">
   <span class="tag" style="color:#fff"><i>{</i>reels<i>}</i><span class="e"><b></b><b></b></span></span>
-  <h2 style="margin-top:16px">Dos reels con gancho, listos para subir.</h2>
+  <h2 style="margin-top:16px">Cuatro reels con gancho, listos para subir.</h2>
   <p class="lede">Vienen sin audio a propósito: al subirlos, agrega un audio en tendencia desde Instagram a volumen bajo. La portada es el cuadro del gancho.</p>
   <div class="reels">${reels.map(([f, k, hook, d, why, cap]) => `<div class="reel"><video src="video/${f}.mp4" poster="img/${f}-portada.webp" controls muted loop playsinline preload="none"></video><div><span class="k">${k} · ${d}</span><h3 style="font-size:24px;margin:12px 0 10px;color:#fff">"${esc(hook)}"</h3><p class="muted" style="font-size:15px">${esc(why)}</p><div class="cap">${esc(cap)}</div></div></div>`).join('')}</div>
 </div></section>
@@ -189,7 +191,7 @@ Apps Android + iPhone desde ${clp(SV.apps.desde)}
 <section class="band paper" id="calendario"><div class="in">
   <span class="tag"><i>{</i>calendario<i>}</i><span class="e"><b></b><b></b></span></span>
   <h2 style="margin-top:16px">Primer mes: 3 posts y 1 reel por semana.</h2>
-  <p class="lede">Reel 1 el jueves de la semana 1 y Reel 2 el de la semana 2. El primer día conviene subir P01, P02 y P03 juntas para que el perfil no se vea vacío.</p>
+  <p class="lede">Un reel cada jueves: R1, R2, R3 y R4. El primer día conviene subir P01, P02 y P03 juntas para que el perfil no se vea vacío.</p>
   <div class="cal"><div class="h">Lunes</div><div class="h">Miércoles</div><div class="h">Viernes</div>${week.map((w, i) => `<div class="w">Semana ${i + 1}</div>${w.map((k) => `<a href="#${byK[k].id}"><img src="${cover(byK[k])}" alt="">${k} · ${esc(byK[k].t)}</a>`).join('')}`).join('')}</div>
 </div></section>
 

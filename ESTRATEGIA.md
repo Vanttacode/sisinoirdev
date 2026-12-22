@@ -137,8 +137,8 @@ Frecuencia: 3 publicaciones de feed, 1 reel y 4 o más historias por semana.
 |---|---|---|---|---|
 | 1 | P01 Lanzamiento | P02 Apps | P03 ¿Nativa o web app? | **R1** (jueves) |
 | 2 | P06 5 señales | P05 Web | P07 Caso Milodón | **R2** (jueves) |
-| 3 | P04 ¿Cuánto cuesta? | P08 Software | P10 Proceso | Repost R1 con otro audio |
-| 4 | P12 Mito pymes | P09 IA | P11 Integraciones | Reel nuevo (ver §9) |
+| 3 | P04 ¿Cuánto cuesta? | P08 Software | P10 Proceso | **R3** (jueves) |
+| 4 | P12 Mito pymes | P09 IA | P11 Integraciones | **R4** (jueves) |
 
 **Tip de lanzamiento:** publica P01, P02 y P03 juntas el primer día, para que el perfil no se vea vacío.
 
@@ -262,12 +262,46 @@ Los archivos están en `instagram/out/reels/`. Formato 1080×1920, 30 fps, **sin
 
 **Por qué funciona:** la honestidad genera confianza y la invitación a guardar y compartir empuja el alcance. El que sí necesita app termina escribiendo igual.
 
+### Reel 3 · "El error que hace perder millones en una app" (informativo y venta, 20 s)
+
+| Tiempo | Pantalla |
+|---|---|
+| 0–3,2 s | **Gancho:** "El error que hace perder millones en una app." |
+| 3,2–7 s | "Querer todo desde el día 1": aparecen 12 funciones una tras otra |
+| 7–10,4 s | Pantalla rosa: "Y al final la gente usa 2 funciones." |
+| 10,4–14,6 s | "Una versión mínima de verdad": login, pedidos y avisos |
+| 14,6–17,4 s | "Menos plata. Menos tiempo. Más ventas." |
+| 17,4–20 s | CTA "Escribe APP y armamos juntos la versión mínima de tu idea" |
+
+**Texto:**
+> El error más caro al hacer una app: querer todo desde el día 1 💸 Parte con lo mínimo, aprende de tus usuarios y crece con ellos. Escribe APP.
+
+### Reel 4 · "Lo que nadie te dice antes de hacer una app" (informativo, 21 s)
+
+| Tiempo | Pantalla |
+|---|---|
+| 0–3 s | **Gancho:** "Lo que nadie te dice antes de hacer una app." |
+| 3–16,2 s | 01 Apple cobra todos los años · 02 Los servidores crecen contigo · 03 La mantención no es opcional (15% a 20% anual) · 04 Las tiendas revisan tu app |
+| 16,2–18,6 s | Pantalla rosa: "Nosotros te los decimos antes de empezar." |
+| 18,6–21 s | "Guárdalo" y CTA de cotización sin letra chica |
+
+**Texto:**
+> 4 costos que casi nadie te cotiza cuando haces una app 👀 Guárdalo antes de pedir presupuesto. Y si quieres uno sin letra chica, escribe APP.
+
+### Calendario de reels
+
+Un reel por semana, siempre el jueves:
+
+- Semana 1: R1
+- Semana 2: R2
+- Semana 3: R3
+- Semana 4: R4
+
 ### Próximos reels (ideas con gancho)
 
-1. "Pagué $5 millones por una app que nadie usa" (error común) → MVP.
-2. "Así se ve una app por dentro" (pantalla de código y diseño en paralelo, Sisi y Noir).
-3. "3 apps que cualquier peluquería debería tener".
-4. "¿Flutter o nativo? 15 segundos".
+1. "Así se ve una app por dentro" (pantalla de código y diseño en paralelo, Sisi y Noir).
+2. "3 apps que cualquier peluquería debería tener".
+3. "¿Flutter o nativo? 15 segundos".
 
 ---
 
