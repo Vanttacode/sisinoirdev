@@ -1,17 +1,21 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Tag from '../components/Tag.astro';
 import Icon from '../components/Icon.astro';
 import HeroArt from '../components/HeroArt.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import PostCard from '../components/PostCard.astro';
+import WorkCard from '../components/WorkCard.astro';
+import cats from '../assets/isotipo-gatos.png';
 import { SERVICIOS } from '../data/servicios';
-import { SITE, PRECIOS, CASOS, clp, wa } from '../data/site';
+import { PROYECTOS } from '../data/portafolio';
+import { SITE, PRECIOS, clp, wa } from '../data/site';
 import { getPosts } from '../data/blog';
 import { faqPage } from '../data/schema';
 
 const posts = (await getPosts()).slice(0, 3);
+const filas = [PROYECTOS.slice(0, 2), PROYECTOS.slice(2, 4), PROYECTOS.slice(4, 6)];
 const faq = [
   { q: '¿Qué hace Sisinoir Dev?', a: `Sisinoir Dev es un estudio de desarrollo de ${SITE.ciudad}, Chile, que diseña y programa apps móviles para Android e iPhone, páginas web y software a medida, además de soluciones con inteligencia artificial e integración de sistemas. Trabajamos con empresas de todo Chile.` },
   { q: '¿Cuánto cuesta una app con Sisinoir Dev?', a: `Desde ${clp(PRECIOS.app)} + IVA para Android e iPhone, con panel de administración y publicación en Google Play incluidos. El precio final depende de funciones como pagos, cuentas de usuario o integraciones.` },
@@ -26,114 +30,210 @@ const pasos = [
   ['Desarrollo', 'Noir programa. Ves avances funcionando cada semana.'],
   ['Publicación', 'Publicamos en las tiendas o en tu dominio y te entregamos el código.'],
 ];
+const planes = [
+  { t: 'Página web', p: clp(PRECIOS.web), u: '+ IVA · pago único', d: 'Para negocios que necesitan una web rápida, propia y lista para Google y la IA.', i: ['Diseño a medida', 'Velocidad 95–100', 'SEO técnico y datos estructurados', 'Lista para buscadores de IA', 'Sin mensualidad obligatoria'], href: '/desarrollo-web', cta: 'Quiero mi web' },
+  { t: 'App móvil', p: clp(PRECIOS.app), u: '+ IVA · Android e iPhone', d: 'Para llevar tu negocio al celular de tus clientes o de tu equipo.', i: ['Un solo código en Flutter', 'Panel de administración', 'Publicación en Google Play', 'Notificaciones y pagos', 'Código y cuentas a tu nombre'], href: '/aplicaciones-moviles', cta: 'Quiero mi app', pop: true },
+];
 ---
 <Base title="Desarrollo de apps móviles, páginas web y software a medida en Chile" description={SITE.description} schema={[faqPage(faq)]}>
-  <section class="hero"><div class="wrap hero-in">
-    <div class="stack" style="--s:22px">
-      <Tag text="estudio de desarrollo · chile" />
-      <h1>Diseñamos y programamos <em class="p">apps</em>, webs y software.</h1>
-      <p class="lede">Apps para Android e iPhone desde <strong>{clp(PRECIOS.app)} + IVA</strong>, páginas web rápidas y sistemas a medida para empresas de todo Chile. Simple por fuera, bien hecho por dentro.</p>
+  <section class="hero">
+    <span class="orb" aria-hidden="true"></span>
+    <span class="glow" style="width:420px;height:420px;left:50%;top:6%;transform:translateX(-50%);background:var(--pink);opacity:.22"></span>
+    <span class="glow" style="width:300px;height:300px;left:2%;top:30%;background:var(--blue);opacity:.18"></span>
+    <div class="wrap head hero-in">
+      <p class="tag">Estudio de desarrollo · Punta Arenas, Chile</p>
+      <h1>Apps, webs y software que <span class="fx">hacen crecer</span> tu negocio.</h1>
+      <p class="lede">Diseñamos y programamos apps para Android e iPhone desde <strong>{clp(PRECIOS.app)} + IVA</strong>, páginas web rápidas y sistemas a medida para empresas de todo Chile.</p>
       <div class="btns">
-        <a class="btn pink" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Cuéntanos tu idea</a>
-        <a class="btn ghost" href="/aplicaciones-moviles">Ver apps móviles</a>
+        <a class="btn" href={wa()} target="_blank" rel="noopener">Cotizar proyecto</a>
+        <a class="btn link" href="/portafolio">Ver portafolio <Icon name="arrow" size={16} /></a>
       </div>
-      <ul class="proof">
-        <li><Icon name="phone" size={18} /> Android + iPhone, un solo desarrollo</li>
-        <li><Icon name="rocket" size={18} /> Publicación en Google Play incluida</li>
-        <li><Icon name="lock" size={18} /> El código es tuyo</li>
-      </ul>
+      <p class="proof"><Icon name="phone" size={15} /> Android + iPhone, un solo desarrollo <span>·</span> <Icon name="rocket" size={15} /> Publicación incluida <span>·</span> <Icon name="lock" size={15} /> El código es tuyo</p>
     </div>
-    <HeroArt />
-  </div></section>
+  </section>
 
-  <section class="sec paper" aria-labelledby="que"><div class="wrap">
-    <div class="intro">
-      <h2 id="que">Un estudio, cinco formas de hacer crecer tu negocio</h2>
-      <p class="answer"><strong>En pocas palabras</strong>Sisinoir Dev desarrolla apps móviles, páginas web y software a medida desde {SITE.ciudad} para todo Chile. Las apps son nuestro foco principal: usamos Flutter para crear una sola app que funciona en Android e iPhone, con precios desde {clp(PRECIOS.app)} + IVA.</p>
+  <div class="marq" aria-label="Proyectos de Sisinoir Dev">
+    <div class="marq-in">{[0, 1].map((k) => <ul aria-hidden={k === 1 ? 'true' : undefined}>{PROYECTOS.map((p) => <li><a href={`/portafolio/${p.slug}`} tabindex={k === 1 ? -1 : undefined}>{p.nombre}</a></li>)}</ul>)}</div>
+  </div>
+
+  <section class="sec" style="padding-top:56px" aria-label="Desde el estudio">
+    <div class="wrap trio">
+      <div class="card q">
+        <p class="tag">Desde el estudio</p>
+        <blockquote>“Primero entendemos tu negocio; después dibujamos y programamos. <span class="mute">Y si no necesitas una app, te lo decimos.</span>”</blockquote>
+        <p class="who"><Image src={cats} alt="" width={40} densities={[1, 2]} /> Sisi y Noir, <span class="mute">Sisinoir Dev</span></p>
+      </div>
+      <div class="card artc"><HeroArt /></div>
+      <div class="card dark">
+        <p class="big">Apps para Android e iPhone desde <span class="fx">{clp(PRECIOS.app)}</span></p>
+        <div class="dark-f"><p class="mute">Valores + IVA. Panel y publicación incluidos.</p><a class="btn light" href="/precios">Ver precios</a></div>
+      </div>
     </div>
-    <ol class="svcs">
-      {SERVICIOS.map((s, k) => (
-        <li class={k === 0 ? 'main' : ''}>
-          <a href={'/' + s.slug}>
-            <span class="n">0{k + 1}</span>
-            <Icon name={s.icon} size={k === 0 ? 34 : 28} />
-            <span class="t">{s.nombre}</span>
-            <span class="d">{s.respuesta.split('. ')[0].replace(/^Sisinoir Dev /, '').replace(/^\w/, (c) => c.toUpperCase())}.</span>
-            <span class="pr">{s.desde ? 'desde ' + clp(s.desde) : 'a medida'}</span>
-          </a>
-        </li>
+  </section>
+
+  <section class="sec" style="padding-top:24px" aria-labelledby="srv"><div class="wrap">
+    <div class="head">
+      <p class="tag">Servicios</p>
+      <h2 id="srv">Un estudio, <span class="fx">cinco formas</span> de hacer crecer tu negocio.</h2>
+      <p class="lede">Sisinoir Dev desarrolla apps móviles, páginas web y software a medida desde {SITE.ciudad} para todo Chile. Las apps son nuestro foco: una sola app en Flutter que funciona en Android e iPhone.</p>
+    </div>
+    <div class="svc">
+      {SERVICIOS.map((s) => (
+        <a class="card svc-c" href={'/' + s.slug}>
+          <Icon name={s.icon} size={30} stroke={1.6} />
+          <h3>{s.nombre}</h3>
+          <p class="mute">{s.description.split('. ')[0]}.</p>
+          <span class="pr">{s.desde ? 'Desde ' + clp(s.desde) : 'A medida'}</span>
+        </a>
       ))}
-    </ol>
-  </div></section>
-
-  <section class="sec ink" aria-labelledby="apps"><div class="wrap apps">
-    <div class="stack" style="--s:20px">
-      <Tag text="apps primero" />
-      <h2 id="apps">Tu negocio en el bolsillo de tus clientes.</h2>
-      <p class="lede">Una app para Android e iPhone con pedidos, reservas, pagos y notificaciones, más un panel para administrarla. En Chile una app a medida suele costar entre $2 y $10 millones: nosotros partimos en una fracción.</p>
-      <ul class="check">
-        <li>Un solo código en Flutter para las dos tiendas</li>
-        <li>Panel de administración incluido</li>
-        <li>Pagos con Transbank, Mercado Pago o Flow</li>
-        <li>Cuentas de desarrollador y código a tu nombre</li>
-      </ul>
-    </div>
-    <div class="price card">
-      <p class="mute" style="font-family:var(--m)">desde</p>
-      <p class="big">{clp(PRECIOS.app)}</p>
-      <p style="font-family:var(--m);color:var(--pink)">+ IVA · Android e iPhone</p>
-      <div class="btns" style="margin-top:22px"><a class="btn pink" href="/precios#cotizador">Cotizar mi app</a><a class="btn ghost" href="/aplicaciones-moviles">Ver más</a></div>
+      <a class="card svc-c ink" href="/contacto"><Icon name="sparkles" size={30} stroke={1.6} /><h3>¿No sabes qué necesitas?</h3><p>Cuéntanos el problema y te recomendamos la solución más simple.</p><span class="pr">Conversemos →</span></a>
     </div>
   </div></section>
 
-  <section class="sec" aria-labelledby="proc"><div class="wrap">
-    <Tag text="proceso" />
-    <h2 id="proc" style="margin-top:14px">Así trabajamos: Sisi diseña, Noir programa</h2>
-    <ol class="steps">{pasos.map(([t, d], k) => <li><span class="n">0{k + 1}</span><h3>{t}</h3><p class="mute">{d}</p></li>)}</ol>
+  <section class="sec gray" aria-labelledby="port"><div class="wrap">
+    <div class="head">
+      <p class="tag">Portafolio</p>
+      <h2 id="port">Proyectos reales, <span class="fx">funcionando hoy</span>.</h2>
+      <p class="lede">Apps, tiendas y sistemas que diseñamos y programamos para negocios chilenos.</p>
+      <div class="btns"><a class="btn" href="/portafolio">Ver todo el portafolio</a></div>
+    </div>
+    <div class="rows">{filas.map((f, i) => <div class={'row r' + i}>{f.map((p) => <WorkCard p={p} tall />)}</div>)}</div>
   </div></section>
 
-  <section class="sec paper" aria-labelledby="cas"><div class="wrap">
-    <Tag text="casos" />
-    <h2 id="cas" style="margin-top:14px">Proyectos reales, en producción</h2>
-    <div class="grid" style="--min:260px;margin-top:32px">{CASOS.map((c) => <div class="card"><p class="tag"><b>{'{'}</b>{c.tipo.toLowerCase()}<b>{'}'}</b></p><h3 style="margin-top:10px">{c.nombre}</h3><p class="mute" style="margin-top:6px">{c.resumen}</p></div>)}</div>
-    <p style="margin-top:24px"><a href="/casos">Ver todos los casos →</a></p>
+  <section class="sec" aria-labelledby="dif"><div class="wrap">
+    <div class="head">
+      <h2 id="dif">Lo que nos <span class="fx">diferencia</span></h2>
+      <p class="lede">Dos compromisos que van por escrito en cada proyecto.</p>
+    </div>
+    <div class="dif">
+      <div class="card dif-c"><div class="dif-v v1"><Icon name="lock" size={64} stroke={1.3} /></div><div class="stack" style="--s:10px"><h3>El código es <span class="fx">tuyo</span></h3><p class="mute">Cuentas de Google Play, Apple, dominio y código fuente a nombre de tu empresa. Sin amarras.</p><a class="btn" href="/nosotros">Cómo trabajamos</a></div></div>
+      <div class="card dif-c"><div class="dif-v v2"><Icon name="file" size={64} stroke={1.3} /></div><div class="stack" style="--s:10px"><h3>Precio <span class="fx">cerrado</span></h3><p class="mute">Pantallas, funciones, precio y plazo en una propuesta escrita antes de empezar.</p><a class="btn" href="/precios">Ver precios</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="pre"><div class="wrap">
+    <div class="head">
+      <h2 id="pre">Precios claros, <span class="fx">sin letra chica</span></h2>
+      <p class="lede">{PRECIOS.nota}</p>
+    </div>
+    <div class="plans">
+      {planes.map((p) => (
+        <div class="card plan">
+          <div class="plan-h"><h3>{p.t}</h3>{p.pop && <span class="pop">Más pedido</span>}</div>
+          <p class="plan-p">{p.p} <span>{p.u}</span></p>
+          <p class="mute">{p.d}</p>
+          <p class="plan-i">Qué incluye</p>
+          <ul class="check">{p.i.map((x) => <li>{x}</li>)}</ul>
+          <a class="btn" href={p.href}>{p.cta}</a>
+        </div>
+      ))}
+      <div class="card plan-q">
+        <Image src={cats} alt="" width={220} densities={[1, 2]} />
+        <p class="pq">Software, IA e integraciones: <span class="fx">a medida</span>, con precio cerrado.</p>
+        <a class="btn light" href="/precios#cotizador">Usar el cotizador</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec gray" aria-labelledby="proc"><div class="wrap">
+    <div class="head">
+      <p class="tag">Proceso</p>
+      <h2 id="proc">Sisi diseña, <span class="fx">Noir programa</span></h2>
+      <p class="lede">Cinco pasos, una sola persona de contacto y avances que puedes probar cada semana.</p>
+    </div>
+    <ol class="steps">{pasos.map(([t, d], k) => <li class="card"><span class="n">0{k + 1}</span><h3>{t}</h3><p class="mute">{d}</p></li>)}</ol>
   </div></section>
 
   <section class="sec" aria-labelledby="blg"><div class="wrap">
-    <Tag text="blog" />
-    <h2 id="blg" style="margin-top:14px">Guías para decidir antes de invertir</h2>
-    <div class="grid" style="--min:300px;margin-top:32px">{posts.map((p) => <PostCard post={p} />)}</div>
-    <p style="margin-top:24px"><a href="/blog">Ir al blog →</a></p>
+    <div class="head">
+      <p class="tag">Blog</p>
+      <h2 id="blg">Guías para decidir <span class="fx">antes de invertir</span></h2>
+      <p class="lede">Precios reales y comparaciones honestas.</p>
+      <div class="btns"><a class="btn" href="/blog">Ver el blog</a></div>
+    </div>
+    <div class="grid" style="--min:300px;margin-top:48px">{posts.map((p) => <PostCard post={p} />)}</div>
   </div></section>
 
   <Faq items={faq} />
   <Cta />
 </Base>
 <style>
-.hero { padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 112px); overflow: hidden; }
-.hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.proof { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .95rem; color: var(--ink-2); }
-.proof li { display: flex; gap: 8px; align-items: center; }
-@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; } }
-.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
-@media (max-width: 860px) { .intro { grid-template-columns: 1fr; gap: 20px; } }
-.svcs { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1.5px solid var(--line); }
-.svcs a { display: grid; grid-template-columns: 48px 40px minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 18px; align-items: center; padding: 24px 6px; border-bottom: 1.5px solid var(--line); text-decoration: none; transition: background .15s, padding .15s; }
-.svcs a:hover { background: #fff; padding-inline: 18px; }
-.svcs .n { font: 500 .85rem var(--m); color: var(--mute); }
-.svcs .main .n { color: var(--pink-ink); }
-.svcs .t { font: 700 1.4rem/1.15 var(--h); letter-spacing: -.03em; }
-.svcs .main .t { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-.svcs .d { color: var(--ink-2); font-size: .95rem; }
-.svcs .pr { font: 700 1rem var(--h); white-space: nowrap; }
-@media (max-width: 860px) { .svcs a { grid-template-columns: 36px 1fr auto; } .svcs a > svg { display: none; } .svcs .d, .svcs .pr { grid-column: 2 / -1; } .svcs .t { grid-column: 2 / -1; } }
-.apps { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
-.price .big { font: 700 clamp(2.6rem, 6vw, 4rem)/1 var(--h); letter-spacing: -.05em; margin: 6px 0 10px; }
-@media (max-width: 860px) { .apps { grid-template-columns: 1fr; } }
-.steps { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-.steps li { border-top: 3px solid var(--ink); padding-top: 18px; }
-.steps li:last-child { border-color: var(--pink); }
-.steps .n { font: 500 .85rem var(--m); color: var(--mute); }
-.steps h3 { margin: 8px 0; }
-@media (max-width: 960px) { .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.hero { position: relative; overflow: hidden; padding-block: clamp(72px, 11vw, 150px) clamp(64px, 8vw, 110px); }
+.hero-in { position: relative; z-index: 1; max-width: 860px; }
+.orb { position: absolute; width: min(46vw, 560px); aspect-ratio: 1; right: -10vw; top: -12vw; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff 0%, #ffd1e3 18%, var(--pink) 45%, #8a6cf2 70%, var(--blue) 100%); opacity: .55; filter: blur(2px); animation: float 12s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translate(-2vw, 2vw) rotate(25deg); } }
+.proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; align-items: center; font-size: .85rem; color: var(--mute); }
+.proof svg { color: var(--pink-ink); }
+.proof span { color: #c9c9c4; }
+@media (max-width: 760px) { .orb { width: 70vw; right: -30vw; top: -20vw; } }
+
+.marq { overflow: hidden; border-block: 1px solid var(--line); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marq-in { display: flex; width: max-content; animation: marq 32s linear infinite; }
+.marq ul { display: flex; gap: 64px; list-style: none; margin: 0; padding: 22px 32px; }
+.marq a { font: 600 1.35rem var(--h); letter-spacing: -0.04em; text-decoration: none; color: #6b6b72; white-space: nowrap; transition: color .15s; }
+.marq a:hover { color: var(--ink); }
+.marq:hover .marq-in { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.q { display: flex; flex-direction: column; gap: 22px; background: linear-gradient(160deg, #fde6ef 0%, var(--gray) 45%); }
+.q blockquote { margin: 0; font: 500 1.35rem/1.35 var(--h); letter-spacing: -0.03em; }
+.who { margin-top: auto; display: flex; gap: 10px; align-items: center; font-weight: 500; font-size: .92rem; }
+.who img { width: 40px; height: 40px; border-radius: 8px; background: #fff; object-fit: contain; }
+.artc { display: grid; place-items: center; overflow: hidden; padding: 56px 28px 24px; background: radial-gradient(80% 70% at 50% 40%, #fff 0%, var(--gray) 70%); }
+.artc :global(.art) { width: 62%; margin-left: 12%; }
+.dark { background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 360px; }
+.big { font: 500 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--h); letter-spacing: -0.04em; }
+.dark-f { display: flex; justify-content: space-between; align-items: end; gap: 14px; font-size: .88rem; }
+.dark-f .mute { color: #a7a7ae; max-width: 22ch; }
+@media (max-width: 960px) { .trio { grid-template-columns: 1fr 1fr; } .dark { grid-column: 1 / -1; min-height: 0; } }
+@media (max-width: 640px) { .trio { grid-template-columns: 1fr; } }
+
+.svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 56px; }
+.svc-c { display: grid; gap: 10px; align-content: start; text-decoration: none; transition: background .2s, transform .2s; }
+.svc-c:hover { background: #efefed; }
+.svc-c h3 { margin-top: 16px; }
+.svc-c p { font-size: .95rem; }
+.svc-c .pr { margin-top: 8px; font-weight: 500; font-size: .9rem; color: var(--pink-ink); }
+.svc-c.ink { background: var(--ink); color: #fff; }
+.svc-c.ink p { color: #b4b4bb; }
+.svc-c.ink .pr { color: var(--pink); }
+@media (max-width: 900px) { .svc { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .svc { grid-template-columns: 1fr; } }
+
+.rows { display: grid; gap: 16px; margin-top: 56px; }
+.row { display: grid; gap: 16px; height: clamp(280px, 34vw, 470px); }
+.r0 { grid-template-columns: 2fr 3fr; } .r1 { grid-template-columns: 1fr 1fr; } .r2 { grid-template-columns: 3fr 2fr; }
+@media (max-width: 760px) { .row { grid-template-columns: 1fr !important; height: auto; } .row :global(.wk.tall) { aspect-ratio: 4 / 3; } }
+
+.dif { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.dif-c { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: center; padding: 0; overflow: hidden; background: linear-gradient(120deg, var(--gray) 55%, #fde6ef 100%); }
+.dif-v { height: 100%; min-height: 260px; display: grid; place-items: center; color: #fff; }
+.v1 { background: radial-gradient(circle at 30% 30%, #ff8fb8, var(--pink) 45%, #8a6cf2 100%); }
+.v2 { background: radial-gradient(circle at 30% 30%, #ffd38a, var(--amber) 45%, var(--blue) 100%); }
+.dif-c .stack { padding: 28px 28px 28px 0; justify-items: start; display: grid; }
+@media (max-width: 960px) { .dif { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .dif-c { grid-template-columns: 1fr; } .dif-v { min-height: 180px; } .dif-c .stack { padding: 0 24px 26px; } }
+
+.plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 56px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 14px; }
+.plan-h { display: flex; justify-content: space-between; align-items: center; }
+.pop { background: var(--ink); color: #fff; font-size: .75rem; font-weight: 500; padding: 5px 10px; border-radius: 6px; }
+.plan-p { font: 500 2.2rem/1 var(--h); letter-spacing: -0.04em; }
+.plan-p span { font-size: .85rem; letter-spacing: 0; color: var(--mute); font-weight: 400; }
+.plan-i { font-weight: 600; font-size: .9rem; margin-top: 4px; }
+.plan .check { font-size: .92rem; gap: 8px; }
+.plan .btn { margin-top: auto; align-self: flex-start; }
+.plan-q { background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; position: relative; overflow: hidden; }
+.plan-q img { width: 70%; height: auto; margin: 0 auto auto; filter: invert(1) hue-rotate(180deg); opacity: .9; }
+.pq { font: 500 1.4rem/1.25 var(--h); letter-spacing: -0.03em; }
+.plan-q .btn { align-self: flex-start; }
+@media (max-width: 960px) { .plans { grid-template-columns: 1fr 1fr; } .plan-q { grid-column: 1 / -1; } .plan-q img { width: 180px; margin: 0; } }
+@media (max-width: 620px) { .plans { grid-template-columns: 1fr; } }
+
+.steps { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.steps .card { display: grid; gap: 10px; align-content: start; }
+.steps .n { font: 500 .8rem var(--m); color: var(--pink-ink); }
+.steps p { font-size: .92rem; }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
 </style>

@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import { PROYECTOS, type Proyecto } from '../../data/portafolio';
+import { SERVICIOS } from '../../data/servicios';
+import { portada } from '../../data/portadas';
+import { SITE, abs, wa } from '../../data/site';
+import { migas } from '../../data/schema';
+
+export function getStaticPaths() {
+  return PROYECTOS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Proyecto };
+const img = portada(p.slug);
+const serv = SERVICIOS.find((s) => s.slug === p.servicio)!;
+const i = PROYECTOS.indexOf(p);
+const otros = [PROYECTOS[(i + 1) % PROYECTOS.length], PROYECTOS[(i + 2) % PROYECTOS.length]];
+const path = '/portafolio/' + p.slug;
+const crumbs = [{ name: 'Portafolio', path: '/portafolio' }, { name: p.nombre, path }];
+const obra = { '@type': 'CreativeWork', '@id': abs(path) + '#proyecto', name: p.nombre, description: `${p.resumen} ${p.solucion}`, url: abs(path), genre: p.tipo, keywords: p.servicios.join(', '), creator: { '@id': SITE.url + '/#organizacion' }, image: img ? abs(img.src) : undefined };
+---
+<Base title={`${p.nombre}: ${p.tipo} · Portafolio`} description={`${p.nombre}: ${p.resumen} ${p.solucion}`.slice(0, 158)} schema={[obra, migas(crumbs)]}>
+  <section class="sec" style="padding-bottom:40px"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="top">
+      <div class="stack" style="--s:18px">
+        <p class="tag">{p.tipo}</p>
+        <h1>{p.nombre}</h1>
+        <p class="lede">{p.resumen}</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Servicios</dt><dd>{p.servicios.join(', ')}</dd></div>
+        <div><dt>Plataformas</dt><dd>{p.plataformas.join(', ')}</dd></div>
+        <div><dt>Estudio</dt><dd>{SITE.name}</dd></div>
+      </dl>
+    </div>
+  </div></section>
+  {img && <div class="wrap"><Image src={img} alt={`Ilustración del proyecto ${p.nombre}: ${p.tipo}`} widths={[640, 1000, 1400]} sizes="(max-width: 1240px) 100vw, 1200px" loading="eager" fetchpriority="high" class="cover" /></div>}
+  <section class="sec"><div class="wrap two">
+    <div class="stack" style="--s:14px"><p class="tag">El desafío</p><h2>¿Qué había que resolver?</h2><p class="lede">{p.desafio}</p></div>
+    <div class="stack" style="--s:14px"><p class="tag">La solución</p><h2>¿Qué construimos?</h2><p class="lede">{p.solucion}</p>
+      <ul class="check" style="margin-top:20px">{p.incluye.map((x) => <li>{x}</li>)}</ul></div>
+  </div></section>
+  <section class="sec gray"><div class="wrap">
+    <div class="card srv">
+      <div class="stack" style="--s:10px"><p class="tag">Servicio relacionado</p><h2 class="srv-t">{serv.nombre}</h2><p class="mute">{serv.precioTexto}</p></div>
+      <div class="btns"><a class="btn" href={'/' + serv.slug}>Ver el servicio</a><a class="btn ghost" href={wa(`Hola Sisinoir Dev, vi el proyecto ${p.nombre} y quiero algo similar`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> Quiero algo similar</a></div>
+    </div>
+    <h2 class="more">Más proyectos</h2>
+    <div class="og">{otros.map((o) => <WorkCard p={o} />)}</div>
+  </div></section>
+  <Cta />
+</Base>
+<style>
+.top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+.meta { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.meta div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.meta dt { color: var(--mute); font-size: .9rem; }
+.meta dd { margin: 0; font-weight: 500; text-align: right; }
+.cover { width: 100%; height: auto; border-radius: var(--r); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.two h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+.srv { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.srv-t { font-size: 1.8rem; }
+.more { font-size: 1.8rem; margin: 64px 0 24px; }
+.og { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .top, .two, .og { grid-template-columns: 1fr; } .two { gap: 40px; } }
+</style>

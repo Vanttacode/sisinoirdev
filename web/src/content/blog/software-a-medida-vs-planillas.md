@@ -43,4 +43,4 @@ No hace falta construir todo de una vez. Recomendamos partir con **el módulo qu
 
 Las soluciones de suscripción sirven cuando tu proceso es estándar. Un sistema a medida conviene cuando tu operación tiene particularidades (rutas, máquinas, recetas, turnos) que obligan a forzar el software genérico o a seguir usando planillas al lado.
 
-Conoce nuestro servicio de [software a medida](/software-a-medida) o mira el caso de [Milodón Vending](/casos).
+Conoce nuestro servicio de [software a medida](/software-a-medida) o mira el caso de [Milodón Vending](/portafolio/milodon-vending).

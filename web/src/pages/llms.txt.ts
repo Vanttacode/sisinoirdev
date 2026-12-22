@@ -1,8 +1,9 @@
 // llms.txt: resumen del estudio para modelos de lenguaje (propuesta llmstxt.org).
 import type { APIRoute } from 'astro';
-import { SITE, PRECIOS, CASOS, clp, abs } from '../data/site';
+import { SITE, PRECIOS, clp, abs } from '../data/site';
 import { SERVICIOS } from '../data/servicios';
 import { getPosts } from '../data/blog';
+import { PROYECTOS } from '../data/portafolio';
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
@@ -25,11 +26,13 @@ ${SERVICIOS.map((s) => `- [${s.nombre}](${abs('/' + s.slug)}): ${s.respuesta}`).
 
 - [Precios y cotizador](${abs('/precios')}): precios publicados y estimador referencial.
 - [Contacto](${abs('/contacto')}): WhatsApp, Instagram y formulario.
+- [Servicios](${abs('/servicios')}): los cinco servicios con precios.
+- [Portafolio](${abs('/portafolio')}): proyectos reales.
 - [Desarrollo de apps en Punta Arenas](${abs('/desarrollo-de-apps-punta-arenas')}): servicio local para la región de Magallanes.
 
-## Casos
+## Portafolio
 
-${CASOS.map((c) => `- ${c.nombre} (${c.tipo}): ${c.resumen}`).join('\n')}
+${PROYECTOS.map((p) => `- [${p.nombre}](${abs('/portafolio/' + p.slug)}) (${p.tipo}): ${p.resumen} ${p.solucion}`).join('\n')}
 
 ## Guías (blog)
 
@@ -40,7 +43,7 @@ ${posts.map((p) => `- [${p.data.title}](${abs('/blog/' + p.id + '.md')}): ${p.da
 - [Contenido completo en un archivo](${abs('/llms-full.txt')})
 - [Preguntas frecuentes](${abs('/preguntas-frecuentes')})
 - [Nosotros](${abs('/nosotros')})
-- [Casos](${abs('/casos')})
+- [Portafolio](${abs('/portafolio')})
 `;
   return new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

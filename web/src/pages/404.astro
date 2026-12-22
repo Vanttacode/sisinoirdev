@@ -4,7 +4,7 @@ import { SERVICIOS } from '../data/servicios';
 ---
 <Base title="Página no encontrada" description="La página que buscas no existe." noindex>
   <section class="sec"><div class="wrap stack" style="--s:20px;max-width:720px">
-    <p class="tag"><b>{'{'}</b>404<b>{'}'}</b></p>
+    <p class="tag">Error 404</p>
     <h1>Sisi y Noir buscaron por todos lados.</h1>
     <p class="lede">Esta página no existe o cambió de dirección. Prueba con alguno de estos enlaces:</p>
     <ul class="check">{SERVICIOS.map((s) => <li><a href={'/' + s.slug}>{s.nombre}</a></li>)}<li><a href="/blog">Blog</a></li><li><a href="/">Inicio</a></li></ul>

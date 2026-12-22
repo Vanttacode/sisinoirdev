@@ -1,22 +1,24 @@
 ---
+import { Image } from 'astro:assets';
+import cats from '../assets/isotipo-gatos.png';
 import Icon from './Icon.astro';
 import { wa } from '../data/site';
 interface Props { title?: string; text?: string; msg?: string }
-const { title = '¿Tienes una idea dando vueltas?', text = 'Cuéntanos qué necesitas. Te respondemos en el día y te decimos con honestidad si conviene una app, una web o algo más simple.', msg } = Astro.props;
+const { title, text = 'Cuéntanos tu idea. Te respondemos en el día y te decimos con honestidad si conviene una app, una web o algo más simple.', msg } = Astro.props;
 ---
-<section class="sec ink cta"><div class="wrap cta-in">
-  <div class="stack" style="--s:16px">
-    <h2>{title}</h2>
+<section class="sec cta">
+  <span class="glow" style="width:340px;height:340px;left:8%;top:20%;background:var(--blue)"></span>
+  <span class="glow" style="width:300px;height:300px;right:10%;bottom:10%;background:var(--amber)"></span>
+  <span class="glow" style="width:260px;height:260px;left:46%;top:0;background:var(--pink);opacity:.35"></span>
+  <div class="wrap head" style="position:relative;z-index:1">
+    <p class="tag">Conversemos</p>
+    <h2>{title ? title : <>¿Tienes una idea <span class="fx">dando vueltas?</span></>}</h2>
     <p class="lede">{text}</p>
-    <div class="btns" style="margin-top:26px">
-      <a class="btn pink" href={wa(msg)} rel="noopener" target="_blank"><Icon name="whatsapp" size={20} /> Escríbenos por WhatsApp</a>
-      <a class="btn ghost" href="/contacto">Otras formas de contacto</a>
-    </div>
+    <div class="btns"><a class="btn" href={wa(msg)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Escríbenos por WhatsApp</a><a class="btn link" href="/contacto">Otras formas de contacto <Icon name="arrow" size={16} /></a></div>
+    <Image src={cats} alt="" width={150} densities={[1, 2]} class="cta-cats" />
   </div>
-  <svg class="cta-eyes" viewBox="0 0 120 40" aria-hidden="true"><circle cx="30" cy="20" r="14" fill="#2992C9"/><circle cx="90" cy="20" r="14" fill="#F6A22A"/></svg>
-</div></section>
+</section>
 <style>
-.cta-in { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-.cta-eyes { width: 160px; }
-@media (max-width: 720px) { .cta-in { grid-template-columns: 1fr; } .cta-eyes { width: 110px; } }
+.cta { position: relative; overflow: hidden; }
+.cta-cats { width: 150px; height: auto; margin-top: 18px; }
 </style>

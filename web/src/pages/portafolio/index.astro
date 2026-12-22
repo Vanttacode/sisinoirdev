@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Cta from '../../components/Cta.astro';
+import { PROYECTOS } from '../../data/portafolio';
+import { SITE, abs } from '../../data/site';
+import { migas } from '../../data/schema';
+const crumbs = [{ name: 'Portafolio', path: '/portafolio' }];
+const lista = { '@type': 'ItemList', name: 'Portafolio de Sisinoir Dev', itemListElement: PROYECTOS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs('/portafolio/' + p.slug), name: p.nombre })) };
+const filtros = ['Todos', 'App móvil', 'E-commerce', 'Página web', 'Software a medida'];
+---
+<Base title="Portafolio: apps, tiendas y sistemas en producción" description="Proyectos reales de Sisinoir Dev: apps Android con panel web, tiendas en línea, punto de venta e inventario, y sitios con agenda en línea para negocios chilenos." schema={[lista, migas(crumbs)]}>
+  <section class="sec" style="padding-bottom:40px"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="head">
+      <p class="tag">Portafolio</p>
+      <h1>Proyectos reales, <span class="fx">funcionando hoy</span>.</h1>
+      <p class="lede">Cada proyecto resolvió un problema concreto de un negocio chileno: vender por más canales, ordenar el inventario o dejar de agendar a mano.</p>
+    </div>
+  </div></section>
+  <section class="sec gray" style="padding-top:56px"><div class="wrap">
+    <div class="pgrid">{PROYECTOS.map((p, i) => <WorkCard p={p} h="h2" eager={i < 2} />)}</div>
+    <p class="note mute">Las portadas son ilustraciones de cada proyecto. {SITE.name} diseñó y programó cada uno.</p>
+  </div></section>
+  <Cta title="¿Tu proyecto es el próximo?" />
+</Base>
+<style>
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.note { margin-top: 24px; font-size: .85rem; text-align: center; }
+@media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } }
+</style>

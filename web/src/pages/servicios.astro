@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { SERVICIOS } from '../data/servicios';
+import { clp } from '../data/site';
+import { migas } from '../data/schema';
+const crumbs = [{ name: 'Servicios', path: '/servicios' }];
+---
+<Base title="Servicios: apps móviles, páginas web, software, IA e integraciones" description="Servicios de Sisinoir Dev: desarrollo de apps para Android e iPhone, páginas web rápidas, software a medida, chatbots con IA e integración de sistemas para empresas en Chile." schema={[migas(crumbs)]}>
+  <section class="sec" style="padding-bottom:40px"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="head">
+      <p class="tag">Servicios</p>
+      <h1>Todo lo que necesitas para <span class="fx">llevar tu negocio</span> a lo digital.</h1>
+      <p class="answer" style="text-align:left"><strong>Respuesta corta</strong>Sisinoir Dev ofrece cinco servicios: apps móviles para Android e iPhone (desde {clp(SERVICIOS[0].desde!)} + IVA), páginas web (desde {clp(SERVICIOS[1].desde!)} + IVA), software a medida, soluciones con inteligencia artificial e integración de sistemas.</p>
+    </div>
+  </div></section>
+  <section class="sec" style="padding-top:24px"><div class="wrap list">
+    {SERVICIOS.map((s, k) => (
+      <a class={'card it' + (k === 0 ? ' main' : '')} href={'/' + s.slug}>
+        <span class="n">0{k + 1}</span>
+        <Icon name={s.icon} size={34} stroke={1.5} />
+        <div class="stack" style="--s:8px"><h2>{s.nombre}</h2><p class="mute">{s.respuesta}</p></div>
+        <span class="pr">{s.precioTexto} <Icon name="arrow" size={16} /></span>
+      </a>
+    ))}
+  </div></section>
+  <Cta />
+</Base>
+<style>
+.list { display: grid; gap: 12px; }
+.it { display: grid; grid-template-columns: 40px 48px 1fr auto; gap: 22px; align-items: center; text-decoration: none; transition: background .2s; }
+.it:hover { background: #efefed; }
+.it.main { background: linear-gradient(120deg, var(--gray) 55%, #fde6ef 100%); }
+.n { font: 500 .8rem var(--m); color: var(--pink-ink); }
+.it svg { color: var(--ink); }
+.it h2 { font-size: 1.5rem; }
+.it p { font-size: .95rem; max-width: 70ch; }
+.pr { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; white-space: nowrap; font-size: .92rem; }
+@media (max-width: 820px) { .it { grid-template-columns: 1fr; gap: 12px; } .it > svg { display: none; } }
+</style>

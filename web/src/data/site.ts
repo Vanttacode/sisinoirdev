@@ -37,10 +37,9 @@ export const abs = (p: string) => SITE.url + (p.startsWith('/') ? p : '/' + p);
 export const CASOS = cfg.casos as { nombre: string; tipo: string; resumen: string }[];
 
 export const NAV = [
-  { href: '/aplicaciones-moviles', label: 'Apps' },
-  { href: '/desarrollo-web', label: 'Web' },
-  { href: '/software-a-medida', label: 'Software' },
-  { href: '/inteligencia-artificial', label: 'IA' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/portafolio', label: 'Portafolio' },
   { href: '/precios', label: 'Precios' },
   { href: '/blog', label: 'Blog' },
+  { href: '/nosotros', label: 'Nosotros' },
 ];

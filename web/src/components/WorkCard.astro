@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { portada } from '../data/portadas';
+import type { Proyecto } from '../data/portafolio';
+interface Props { p: Proyecto; h?: 'h2' | 'h3'; tall?: boolean; eager?: boolean }
+const { p, h: H = 'h3', tall = false, eager = false } = Astro.props;
+const img = portada(p.slug);
+---
+<article class={'wk' + (tall ? ' tall' : '')}>
+  {img && <Image src={img} alt={`Ilustración del proyecto ${p.nombre}: ${p.tipo}`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />}
+  <div class="wk-bar"><H><a href={`/portafolio/${p.slug}`}>{p.nombre}</a></H><span>{p.servicios.slice(0, 2).join(', ')}</span></div>
+</article>
+<style>
+.wk { position: relative; border-radius: var(--r); overflow: hidden; background: var(--gray); aspect-ratio: 4 / 3; }
+.wk.tall { aspect-ratio: auto; min-height: 100%; }
+.wk img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.wk:hover img { transform: scale(1.035); }
+.wk-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #fff; border-radius: 6px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.wk-bar h2, .wk-bar h3 { font-size: 1rem; letter-spacing: -0.015em; }
+.wk-bar span { font-size: .82rem; color: var(--mute); text-align: right; }
+.wk a { text-decoration: none; }
+.wk a::after { content: ''; position: absolute; inset: -9999px; }
+@media (max-width: 480px) { .wk-bar span { display: none; } }
+</style>

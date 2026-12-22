@@ -1,18 +1,22 @@
 ---
-import { PILAR, fecha, type Post } from '../data/blog';
+import Icon from './Icon.astro';
+import { PILAR, fecha, og, type Post } from '../data/blog';
 interface Props { post: Post; h?: 'h2' | 'h3' }
 const { post, h: H = 'h3' } = Astro.props;
 ---
-<article class="card pc">
-  <p class="tag"><b>{'{'}</b>{PILAR[post.data.pilar].toLowerCase()}<b>{'}'}</b></p>
+<article class="pc">
+  <div class="pc-img"><img src={og(post.id)} alt="" width="1200" height="630" loading="lazy" decoding="async" /><span class="pc-go" aria-hidden="true"><Icon name="arrow" size={16} /></span></div>
+  <p class="pc-m"><Icon name="calendar" size={15} /><time datetime={post.data.publishedAt.toISOString()}>{fecha(post.data.publishedAt)}</time><span>·</span>{PILAR[post.data.pilar]}</p>
   <H><a href={`/blog/${post.id}`}>{post.data.title}</a></H>
-  <p class="mute">{post.data.description}</p>
-  <p class="pc-d"><time datetime={post.data.publishedAt.toISOString()}>{fecha(post.data.publishedAt)}</time></p>
 </article>
 <style>
-.pc { display: flex; flex-direction: column; gap: 12px; position: relative; transition: border-color .15s; }
-.pc:hover { border-color: var(--ink); }
+.pc { position: relative; display: grid; gap: 12px; align-content: start; }
+.pc-img { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 1200 / 630; background: var(--gray); }
+.pc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.pc:hover .pc-img img { transform: scale(1.03); }
+.pc-go { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 6px; background: #fff; display: grid; place-items: center; }
+.pc-m { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--mute); }
+.pc h2, .pc h3 { font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.02em; }
 .pc a { text-decoration: none; }
 .pc a::after { content: ''; position: absolute; inset: 0; }
-.pc-d { margin-top: auto; font: 500 .8rem var(--m); color: var(--mute); }
 </style>

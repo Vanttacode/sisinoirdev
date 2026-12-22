@@ -1,5 +1,6 @@
 ---
 interface Props { text: string; as?: string }
 const { text, as: El = 'p' } = Astro.props;
+const t = text.charAt(0).toUpperCase() + text.slice(1);
 ---
-<El class="tag"><b>{'{'}</b>{text}<b>{'}'}</b><span class="eyes" aria-hidden="true"><i></i><i></i></span></El>
+<El class="tag">{t}</El>

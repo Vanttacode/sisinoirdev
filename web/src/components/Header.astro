@@ -2,38 +2,43 @@
 import { Image } from 'astro:assets';
 import wordmark from '../assets/wordmark.png';
 import Icon from './Icon.astro';
-import { NAV, wa } from '../data/site';
+import { NAV } from '../data/site';
 const here = Astro.url.pathname.replace(/\.html$/, '');
+const on = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
 ---
 <header class="hd">
   <div class="wrap hd-in">
-    <a href="/" class="brand" aria-label="Sisinoir Dev, inicio"><Image src={wordmark} alt="Sisinoir Dev" width={150} densities={[1, 2]} loading="eager" fetchpriority="high" /></a>
+    <a href="/" class="brand" aria-label="Sisinoir Dev, inicio"><Image src={wordmark} alt="Sisinoir Dev" width={140} densities={[1, 2]} loading="eager" fetchpriority="high" /></a>
     <nav aria-label="Principal" class="nav">
-      <ul>{NAV.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+      <ul>
+        <li><a href="/" aria-current={on('/') ? 'page' : undefined}>Inicio</a></li>
+        {NAV.map((n) => <li><a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
     </nav>
-    <a class="btn pink hd-cta" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /><span>Cotizar</span></a>
+    <a class="btn hd-cta" href="/contacto">Contacto</a>
     <details class="mnav">
       <summary aria-label="Abrir menú"><Icon name="menu" /></summary>
-      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contacto">Contacto</a></li></ul>
+      <ul><li><a href="/">Inicio</a></li>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contacto">Contacto</a></li></ul>
     </details>
   </div>
 </header>
 <style>
-.hd { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
-.hd-in { display: flex; align-items: center; gap: 24px; min-height: 72px; }
-.brand { flex: none; display: block; }
-.brand img { width: 150px; height: auto; }
-.nav { margin-left: auto; }
-.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 14px; border-radius: 99px; }
-.nav a:hover, .nav a[aria-current] { background: var(--paper); }
-.hd-cta { min-height: 44px; padding: 0 18px; font-size: .95rem; }
+.hd { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.78); backdrop-filter: saturate(1.6) blur(14px); }
+.hd-in { display: flex; align-items: center; gap: 20px; min-height: 76px; }
+.brand { flex: none; }
+.brand img { width: 140px; height: auto; }
+.nav { margin-inline: auto; background: rgba(240,240,238,.9); border-radius: 8px; padding: 4px; }
+.nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nav a { display: block; text-decoration: none; font-weight: 500; font-size: .92rem; padding: 8px 14px; border-radius: 6px; color: var(--ink-2); transition: background .15s, color .15s; }
+.nav a:hover { color: var(--ink); background: rgba(255,255,255,.8); }
+.nav a[aria-current] { background: var(--ink); color: #fff; }
+.hd-cta { min-height: 40px; padding: 0 18px; font-size: .9rem; }
 .mnav { display: none; position: relative; }
-.mnav summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1.5px solid var(--line); }
+.mnav summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 8px; background: var(--gray); }
 .mnav summary::-webkit-details-marker { display: none; }
-.mnav ul { position: absolute; right: 0; top: 54px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; list-style: none; margin: 0; padding: 8px; min-width: 200px; box-shadow: 0 20px 40px rgba(0,0,0,.08); }
-.mnav a { display: block; padding: 12px 14px; text-decoration: none; font-weight: 600; border-radius: 10px; }
-.mnav a:hover { background: var(--paper); }
-@media (max-width: 900px) { .nav { display: none; } .hd-cta { margin-left: auto; } .mnav { display: block; } }
-@media (max-width: 400px) { .hd-cta span { display: none; } .brand img { width: 128px; } }
+.mnav ul { position: absolute; right: 0; top: 52px; background: #fff; border: 1px solid var(--line); border-radius: 10px; list-style: none; margin: 0; padding: 6px; min-width: 200px; box-shadow: 0 20px 40px rgba(0,0,0,.08); }
+.mnav a { display: block; padding: 11px 14px; text-decoration: none; font-weight: 500; border-radius: 6px; }
+.mnav a:hover { background: var(--gray); }
+@media (max-width: 960px) { .nav { display: none; } .hd-cta { margin-left: auto; } .mnav { display: block; } }
+@media (max-width: 380px) { .hd-cta { display: none; } .mnav { margin-left: auto; } }
 </style>

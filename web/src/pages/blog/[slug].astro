@@ -36,9 +36,9 @@ const schema = [articulo({ title: d.title, description: d.description, path, pub
       </div>
     </div></header>
     <div class="wrap post-body" style="max-width:880px">
-      {toc.length > 2 && <nav class="toc" aria-label="En este artículo"><p class="tag"><b>{'{'}</b>en este artículo<b>{'}'}</b></p><ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></nav>}
+      {toc.length > 2 && <nav class="toc" aria-label="En este artículo"><p class="tag">En este artículo</p><ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></nav>}
       <div class="prose"><Content /></div>
-      {serv && <aside class="card serv"><p class="tag"><b>{'{'}</b>servicio relacionado<b>{'}'}</b></p><p class="serv-t"><a href={'/' + serv.slug}>{serv.nombre}</a></p><p class="mute">{serv.precioTexto}</p></aside>}
+      {serv && <aside class="card serv"><p class="tag">Servicio relacionado</p><p class="serv-t"><a href={'/' + serv.slug}>{serv.nombre}</a></p><p class="mute">{serv.precioTexto}</p></aside>}
     </div>
   </article>
   {d.faq.length > 0 && <Faq items={d.faq} />}
