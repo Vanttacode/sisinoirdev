@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { Image } from 'astro:assets';
+import cats from '../assets/isotipo-gatos.png';
+import { SITE } from '../data/site';
+import { migas } from '../data/schema';
+const crumbs = [{ name: 'Nosotros', path: '/nosotros' }];
+const about = { '@type': 'AboutPage', name: 'Sobre Sisinoir Dev', url: SITE.url + '/nosotros', about: { '@id': SITE.url + '/#organizacion' } };
+const valores = [
+  ['Simple por fuera', 'Lo que ve tu cliente tiene que ser obvio. Si hay que explicarlo, lo rediseñamos.'],
+  ['Bien hecho por dentro', 'Código ordenado, probado y documentado, para que tu proyecto pueda crecer.'],
+  ['Honestidad primero', 'Si no necesitas una app, te lo decimos. Preferimos un cliente contento a un proyecto grande.'],
+  ['Todo queda a tu nombre', 'Cuentas, dominios y código fuente. Sin amarras.'],
+];
+---
+<Base title="Nosotros: Sisi diseña, Noir programa" description={`Sisinoir Dev es un estudio de desarrollo de ${SITE.ciudad}, Chile. Diseñamos y programamos apps, webs y software con una idea simple: por fuera simple, por dentro bien hecho.`} schema={[about, migas(crumbs)]}>
+  <PageHead crumbs={crumbs} tag="nosotros" title="Dos gatos, una forma de trabajar" answer={`Sisinoir Dev es un estudio de desarrollo de software de ${SITE.ciudad}, Chile. Diseñamos y programamos apps móviles, páginas web y sistemas a medida para empresas de todo el país, con foco en apps para Android e iPhone.`} />
+  <section class="sec" style="padding-top:0"><div class="wrap two">
+    <div class="stack prose">
+      <p>Nuestro nombre viene de dos gatos: <strong>Sisi</strong>, que es curiosa y se fija en cada detalle, y <strong>Noir</strong>, que es metódico y no deja nada al azar. Así trabajamos: Sisi diseña, Noir programa.</p>
+      <p>Creemos que la buena tecnología se nota poco. Una app que se entiende sin tutorial, una web que carga antes de que alcances a pestañear, un sistema que simplemente funciona.</p>
+      <p>Trabajamos desde la Patagonia con clientes de todo Chile. Reuniones por videollamada, avances semanales que puedes probar y una sola persona de contacto durante todo el proyecto.</p>
+    </div>
+    <Image src={cats} alt="Isotipo de Sisinoir Dev: dos gatos dibujados con una línea, uno de ojos azules y otro de ojos ámbar" width={420} class="cats" />
+  </div></section>
+  <section class="sec paper"><div class="wrap">
+    <h2>Lo que nos importa</h2>
+    <div class="grid" style="--min:240px;margin-top:32px">{valores.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="mute" style="margin-top:8px">{d}</p></div>)}</div>
+  </div></section>
+  <Cta />
+</Base>
+<style>
+.two { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+.cats { width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+</style>

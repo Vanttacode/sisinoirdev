@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Tag from '../../components/Tag.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, PILAR, fecha, minutos, og, type Post } from '../../data/blog';
+import { SERVICIOS } from '../../data/servicios';
+import { articulo, faqPage, migas } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const { Content, headings } = await render(post);
+const d = post.data;
+const path = '/blog/' + post.id;
+const crumbs = [{ name: 'Blog', path: '/blog' }, { name: d.title, path }];
+const serv = SERVICIOS.find((s) => s.pilar === d.pilar);
+const rel = posts.filter((p) => p.id !== post.id && p.data.pilar === d.pilar).concat(posts.filter((p) => p.id !== post.id && p.data.pilar !== d.pilar)).slice(0, 3);
+const toc = headings.filter((h) => h.depth === 2);
+const schema = [articulo({ title: d.title, description: d.description, path, publishedAt: d.publishedAt, updatedAt: d.updatedAt, keywords: d.keywords, image: og(post.id) }), migas(crumbs), ...(d.faq.length ? [faqPage(d.faq)] : [])];
+---
+<Base title={d.title} description={d.description} type="article" image={og(post.id)} schema={schema} markdown={path + '.md'} published={d.publishedAt} modified={d.updatedAt ?? d.publishedAt}>
+  <article>
+    <header class="sec" style="padding-bottom:32px"><div class="wrap" style="max-width:880px">
+      <Crumbs items={crumbs} />
+      <div class="stack" style="--s:18px">
+        <Tag text={PILAR[d.pilar].toLowerCase()} />
+        <h1 style="font-size:clamp(2rem,4.6vw,3.4rem)">{d.title}</h1>
+        <p class="meta">Por Sisinoir Dev · <time datetime={d.publishedAt.toISOString()}>{fecha(d.publishedAt)}</time>{d.updatedAt && <> · Actualizado el <time datetime={d.updatedAt.toISOString()}>{fecha(d.updatedAt)}</time></>} · {minutos(post.body)} min de lectura</p>
+        <p class="answer"><strong>Respuesta corta</strong>{d.resumen}</p>
+      </div>
+    </div></header>
+    <div class="wrap post-body" style="max-width:880px">
+      {toc.length > 2 && <nav class="toc" aria-label="En este artículo"><p class="tag"><b>{'{'}</b>en este artículo<b>{'}'}</b></p><ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></nav>}
+      <div class="prose"><Content /></div>
+      {serv && <aside class="card serv"><p class="tag"><b>{'{'}</b>servicio relacionado<b>{'}'}</b></p><p class="serv-t"><a href={'/' + serv.slug}>{serv.nombre}</a></p><p class="mute">{serv.precioTexto}</p></aside>}
+    </div>
+  </article>
+  {d.faq.length > 0 && <Faq items={d.faq} />}
+  <section class="sec paper"><div class="wrap"><h2>Sigue leyendo</h2><div class="grid" style="--min:300px;margin-top:28px">{rel.map((p) => <PostCard post={p} />)}</div></div></section>
+  <Cta />
+</Base>
+<style>
+.meta { font: 500 .85rem var(--m); color: var(--mute); }
+.post-body { padding-bottom: 48px; }
+.toc { border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 36px; }
+.toc ol { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.toc a { text-decoration: none; }
+.toc a:hover { color: var(--pink-ink); }
+.serv { margin-top: 48px; }
+.serv-t { font: 700 1.3rem var(--h); letter-spacing: -.02em; margin: 6px 0 2px; }
+.serv-t a { text-decoration: none; }
+</style>

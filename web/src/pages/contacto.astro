@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Contacto from '../components/react/Contacto.tsx';
+import { SITE, wa } from '../data/site';
+import { migas } from '../data/schema';
+const crumbs = [{ name: 'Contacto', path: '/contacto' }];
+const cp = { '@type': 'ContactPage', name: 'Contacto Sisinoir Dev', url: SITE.url + '/contacto' };
+---
+<Base title="Contacto: cotiza tu app, web o software" description={`Escríbenos por WhatsApp al ${SITE.telefono} o por Instagram ${SITE.handle}. Respondemos en el día y te decimos con honestidad qué conviene para tu proyecto.`} schema={[cp, migas(crumbs)]}>
+  <PageHead crumbs={crumbs} tag="contacto" title="Conversemos tu idea" lede="La forma más rápida es WhatsApp. Respondemos en el día, de lunes a viernes, y la primera conversación no tiene costo." />
+  <section class="sec" style="padding-top:0"><div class="wrap ct-in">
+    <div class="card"><Contacto client:visible whatsapp={SITE.whatsapp} /></div>
+    <div class="stack" style="--s:14px">
+      <a class="card ch" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={28} /><span><strong>WhatsApp</strong>{SITE.telefono}</span></a>
+      <a class="card ch" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={28} /><span><strong>Instagram</strong>{SITE.handle}</span></a>
+      <div class="card ch"><Icon name="pin" size={28} /><span><strong>Ubicación</strong>{SITE.ciudad}, Chile · trabajamos con todo el país</span></div>
+      <div class="card ch"><Icon name="clock" size={28} /><span><strong>Horario</strong>Lunes a viernes, 9:00 a 18:00</span></div>
+    </div>
+  </div></section>
+</Base>
+<style>
+.ct-in { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+.ch { display: flex; gap: 16px; align-items: center; text-decoration: none; }
+a.ch:hover { border-color: var(--ink); }
+.ch svg { color: var(--pink); flex: none; }
+.ch strong { display: block; font-family: var(--h); }
+@media (max-width: 860px) { .ct-in { grid-template-columns: 1fr; } }
+</style>
+<style is:global>
+.ct { display: grid; gap: 16px; }
+.ct label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.ct input, .ct select, .ct textarea { font: 400 1rem var(--b); color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; width: 100%; }
+.ct input:focus, .ct select:focus, .ct textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(252,65,133,.15); }
+.ct .btn { justify-content: center; }
+</style>

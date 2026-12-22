@@ -1,0 +1,5 @@
+---
+interface Props { text: string; as?: string }
+const { text, as: El = 'p' } = Astro.props;
+---
+<El class="tag"><b>{'{'}</b>{text}<b>{'}'}</b><span class="eyes" aria-hidden="true"><i></i><i></i></span></El>

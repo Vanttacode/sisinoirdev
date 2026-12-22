@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { SERVICIOS } from '../data/servicios';
+import { migas, faqPage } from '../data/schema';
+const crumbs = [{ name: 'Preguntas frecuentes', path: '/preguntas-frecuentes' }];
+const todas = SERVICIOS.flatMap((s) => s.faq);
+---
+<Base title="Preguntas frecuentes sobre apps, webs y software" description="Respuestas directas sobre precios, plazos, propiedad del código, publicación en tiendas, SEO e inteligencia artificial." schema={[faqPage(todas), migas(crumbs)]}>
+  <PageHead crumbs={crumbs} tag="faq" title="Preguntas frecuentes" lede="Todo lo que nos preguntan antes de empezar un proyecto, ordenado por servicio." />
+  <section class="sec" style="padding-top:0"><div class="wrap" style="max-width:880px">
+    {SERVICIOS.map((s) => (
+      <section aria-labelledby={'f-' + s.slug} style="margin-bottom:48px">
+        <h2 id={'f-' + s.slug} style="font-size:1.6rem"><a href={'/' + s.slug} style="text-decoration:none">{s.nombre}</a></h2>
+        <div style="margin-top:12px">{s.faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </section>
+    ))}
+  </div></section>
+  <Cta />
+</Base>

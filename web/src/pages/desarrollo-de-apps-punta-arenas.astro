@@ -1,0 +1,43 @@
+---
+// Landing local: búsquedas tipo "desarrollo de apps Punta Arenas" / "páginas web Magallanes".
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { SERVICIOS } from '../data/servicios';
+import { SITE, PRECIOS, clp, wa } from '../data/site';
+import { migas, faqPage } from '../data/schema';
+const crumbs = [{ name: 'Apps en Punta Arenas', path: '/desarrollo-de-apps-punta-arenas' }];
+const faq = [
+  { q: '¿Hay empresas que desarrollen apps en Punta Arenas?', a: `Sí. Sisinoir Dev es un estudio de desarrollo con base en ${SITE.ciudad} que hace apps para Android e iPhone, páginas web y software a medida. Podemos reunirnos en persona en la ciudad o por videollamada.` },
+  { q: '¿Cuánto cuesta una app en Punta Arenas?', a: `Los mismos precios que para todo Chile: apps desde ${clp(PRECIOS.app)} + IVA y páginas web desde ${clp(PRECIOS.web)} + IVA.` },
+  { q: '¿Hacen proyectos para Puerto Natales, Porvenir o Puerto Williams?', a: 'Sí. Trabajamos con negocios de toda la región de Magallanes y del resto del país, de forma remota o con visitas cuando el proyecto lo requiere.' },
+];
+const local = { '@type': 'Service', name: 'Desarrollo de apps y páginas web en Punta Arenas', provider: { '@id': SITE.url + '/#organizacion' }, areaServed: [{ '@type': 'City', name: 'Punta Arenas' }, { '@type': 'City', name: 'Puerto Natales' }, { '@type': 'City', name: 'Porvenir' }, { '@type': 'AdministrativeArea', name: 'Región de Magallanes y de la Antártica Chilena' }] };
+---
+<Base title="Desarrollo de apps y páginas web en Punta Arenas" description={`Estudio de desarrollo en Punta Arenas: apps Android e iPhone desde ${clp(PRECIOS.app)} + IVA, páginas web y software a medida para negocios de Magallanes.`} schema={[local, faqPage(faq), migas(crumbs)]}>
+  <PageHead crumbs={crumbs} tag="punta arenas · magallanes" title="Desarrollo de apps y páginas web en Punta Arenas" answer={`Sisinoir Dev es un estudio de desarrollo de ${SITE.ciudad} que diseña y programa apps para Android e iPhone desde ${clp(PRECIOS.app)} + IVA, páginas web desde ${clp(PRECIOS.web)} + IVA y software a medida para negocios de la región de Magallanes y de todo Chile.`}>
+    <div class="btns"><a class="btn pink" href={wa('Hola Sisinoir Dev, soy de Magallanes y quiero cotizar un proyecto')} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Conversemos en Punta Arenas</a></div>
+  </PageHead>
+  <section class="sec paper"><div class="wrap">
+    <h2>¿Por qué un estudio local?</h2>
+    <div class="grid" style="--min:260px;margin-top:32px">
+      <div class="card"><h3>Reuniones en persona</h3><p class="mute" style="margin-top:8px">Nos juntamos en tu negocio para entender cómo trabajas de verdad.</p></div>
+      <div class="card"><h3>Conocemos la región</h3><p class="mute" style="margin-top:8px">Turismo, temporadas, distancias y conectividad: lo consideramos al diseñar.</p></div>
+      <div class="card"><h3>Mismo huso horario</h3><p class="mute" style="margin-top:8px">Respuestas en el día, sin esperar a otro país.</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>Servicios para negocios de Magallanes</h2>
+    <div class="grid" style="--min:220px;margin-top:28px">{SERVICIOS.map((s) => <a class="card svc" href={'/' + s.slug}><Icon name={s.icon} size={28} /><strong>{s.nombre}</strong><span class="mute">{s.precioTexto}</span></a>)}</div>
+  </div></section>
+  <Faq items={faq} />
+  <Cta />
+</Base>
+<style>
+.svc { display: grid; gap: 8px; text-decoration: none; }
+.svc:hover { border-color: var(--ink); }
+.svc svg { color: var(--pink); }
+.svc strong { font-family: var(--h); font-size: 1.15rem; }
+</style>

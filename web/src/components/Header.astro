@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../assets/wordmark.png';
+import Icon from './Icon.astro';
+import { NAV, wa } from '../data/site';
+const here = Astro.url.pathname.replace(/\.html$/, '');
+---
+<header class="hd">
+  <div class="wrap hd-in">
+    <a href="/" class="brand" aria-label="Sisinoir Dev, inicio"><Image src={wordmark} alt="Sisinoir Dev" width={150} densities={[1, 2]} loading="eager" fetchpriority="high" /></a>
+    <nav aria-label="Principal" class="nav">
+      <ul>{NAV.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn pink hd-cta" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /><span>Cotizar</span></a>
+    <details class="mnav">
+      <summary aria-label="Abrir menú"><Icon name="menu" /></summary>
+      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contacto">Contacto</a></li></ul>
+    </details>
+  </div>
+</header>
+<style>
+.hd { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.hd-in { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.brand { flex: none; display: block; }
+.brand img { width: 150px; height: auto; }
+.nav { margin-left: auto; }
+.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 14px; border-radius: 99px; }
+.nav a:hover, .nav a[aria-current] { background: var(--paper); }
+.hd-cta { min-height: 44px; padding: 0 18px; font-size: .95rem; }
+.mnav { display: none; position: relative; }
+.mnav summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1.5px solid var(--line); }
+.mnav summary::-webkit-details-marker { display: none; }
+.mnav ul { position: absolute; right: 0; top: 54px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; list-style: none; margin: 0; padding: 8px; min-width: 200px; box-shadow: 0 20px 40px rgba(0,0,0,.08); }
+.mnav a { display: block; padding: 12px 14px; text-decoration: none; font-weight: 600; border-radius: 10px; }
+.mnav a:hover { background: var(--paper); }
+@media (max-width: 900px) { .nav { display: none; } .hd-cta { margin-left: auto; } .mnav { display: block; } }
+@media (max-width: 400px) { .hd-cta span { display: none; } .brand img { width: 128px; } }
+</style>

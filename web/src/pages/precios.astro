@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import Cotizador from '../components/react/Cotizador.tsx';
+import { SITE, PRECIOS, clp, wa } from '../data/site';
+import { migas, faqPage } from '../data/schema';
+const crumbs = [{ name: 'Precios', path: '/precios' }];
+const planes = [
+  { t: 'App móvil', p: clp(PRECIOS.app), s: '+ IVA · Android e iPhone', i: ['Diseño de pantallas a medida', 'Un solo código en Flutter', 'Panel de administración', 'Publicación en Google Play', 'Código y cuentas a tu nombre'], href: '/aplicaciones-moviles', main: true },
+  { t: 'Página web', p: clp(PRECIOS.web), s: '+ IVA · pago único', i: ['Diseño a medida', 'Velocidad 95–100 en Lighthouse', 'SEO técnico y datos estructurados', 'Lista para buscadores de IA', 'Sin mensualidad obligatoria'], href: '/desarrollo-web' },
+  { t: 'Software, IA e integraciones', p: 'A medida', s: 'precio cerrado por escrito', i: ['Sistemas de inventario, ventas y POS', 'Chatbots y agentes de IA', 'Pagos, facturación y hardware', 'Se puede partir con un módulo', 'Propuesta con plazo por escrito'], href: '/software-a-medida' },
+];
+const faq = [
+  { q: '¿Cómo se paga un proyecto?', a: `${PRECIOS.nota} En proyectos largos se puede dividir en hitos.` },
+  { q: '¿El cotizador es un precio final?', a: 'No. Es una estimación referencial para que tengas un rango. El precio final va en una propuesta escrita después de conversar tu proyecto.' },
+  { q: '¿Qué costos hay además del desarrollo?', a: `Para apps: la cuenta de Google Play (US$25, pago único), la de Apple (US$99 al año) y los servidores según uso. Para webs: dominio y hosting desde ${clp(PRECIOS.hosting)} al año.` },
+  { q: '¿Emiten factura?', a: 'Sí. Todos los valores publicados son más IVA y se emite factura.' },
+];
+const oferta = { '@type': 'OfferCatalog', name: 'Precios de Sisinoir Dev', itemListElement: [
+  { '@type': 'Offer', name: 'App móvil Android e iPhone', price: PRECIOS.app, priceCurrency: 'CLP', url: SITE.url + '/aplicaciones-moviles' },
+  { '@type': 'Offer', name: 'Página web a medida', price: PRECIOS.web, priceCurrency: 'CLP', url: SITE.url + '/desarrollo-web' },
+  { '@type': 'Offer', name: 'Hosting web anual', price: PRECIOS.hosting, priceCurrency: 'CLP' },
+] };
+---
+<Base title={`Precios: apps desde ${clp(PRECIOS.app)} y webs desde ${clp(PRECIOS.web)}`} description={`Precios claros de Sisinoir Dev: apps Android e iPhone desde ${clp(PRECIOS.app)} + IVA, páginas web desde ${clp(PRECIOS.web)} + IVA en pago único. Usa el cotizador y obtén un rango al instante.`} schema={[oferta, faqPage(faq), migas(crumbs)]}>
+  <PageHead crumbs={crumbs} tag="precios" title="Precios claros, sin letra chica" answer={`En Sisinoir Dev una app para Android e iPhone parte en ${clp(PRECIOS.app)} + IVA y una página web a medida en ${clp(PRECIOS.web)} + IVA en pago único. Software a medida, IA e integraciones se cotizan con precio cerrado según el alcance. ${PRECIOS.nota}`} />
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="grid" style="--min:300px">{planes.map((p) => (
+      <div class={'card plan' + (p.main ? ' main' : '')}>
+        <h2 class="plan-t">{p.t}</h2>
+        <p class="plan-p">{p.p}</p><p class="plan-s">{p.s}</p>
+        <ul class="check">{p.i.map((x) => <li>{x}</li>)}</ul>
+        <a class={'btn ' + (p.main ? 'pink' : 'ghost')} href={p.href}>Ver detalle</a>
+      </div>
+    ))}</div>
+  </div></section>
+  <section class="sec paper" id="cotizador" aria-labelledby="cz-t"><div class="wrap">
+    <h2 id="cz-t">Cotizador: ¿cuánto costaría tu proyecto?</h2>
+    <p class="lede" style="margin-top:12px">Marca lo que necesitas y obtén un rango referencial. Lo puedes enviar por WhatsApp con un clic.</p>
+    <div style="margin-top:32px"><Cotizador client:visible whatsapp={SITE.whatsapp} /></div>
+  </div></section>
+  <Faq items={faq} />
+  <Cta />
+</Base>
+<style>
+.plan { display: flex; flex-direction: column; gap: 14px; }
+.plan.main { border-color: var(--ink); box-shadow: 8px 8px 0 var(--pink); }
+.plan-t { font-size: 1.3rem; letter-spacing: -.02em; }
+.plan-p { font: 700 clamp(2.2rem, 4vw, 2.8rem)/1 var(--h); letter-spacing: -.05em; }
+.plan-s { font: 500 .85rem var(--m); color: var(--mute); margin-top: -6px; }
+.plan .check { margin-block: 8px 12px; }
+.plan .btn { margin-top: auto; justify-content: center; }
+</style>
+<style is:global>
+.cz { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+.cz-tabs { grid-column: 1 / -1; display: inline-flex; background: #fff; border: 1.5px solid var(--line); border-radius: 99px; padding: 4px; width: max-content; max-width: 100%; }
+.cz-tabs button { font: 600 1rem var(--b); border: 0; background: none; padding: 12px 22px; border-radius: 99px; cursor: pointer; color: var(--ink); }
+.cz-tabs button.on { background: var(--ink); color: #fff; }
+.cz-opts { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.cz-opts label { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px; cursor: pointer; }
+.cz-opts label.on { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(252,65,133,.15); }
+.cz-opts input { width: 20px; height: 20px; accent-color: var(--pink); margin-top: 2px; flex: none; }
+.cz-opts strong { display: block; font-weight: 600; }
+.cz-opts small { color: var(--mute); font-size: .88rem; }
+.cz-res { background: var(--ink); color: #fff; border-radius: var(--r); padding: 28px; position: sticky; top: 96px; display: grid; gap: 12px; }
+.cz-lbl { font: 500 .85rem var(--m); color: #b9b9c0; }
+.cz-num { font: 700 clamp(2rem, 4vw, 2.6rem)/1.05 var(--h); letter-spacing: -.04em; }
+.cz-num span { display: block; font-size: .55em; color: var(--pink); letter-spacing: -.02em; margin-top: 6px; }
+.cz-note { color: #b9b9c0; font-size: .92rem; }
+.cz-res .btn { justify-content: center; text-align: center; line-height: 1.2; padding-block: 12px; }
+@media (max-width: 860px) { .cz { grid-template-columns: 1fr; } .cz-res { position: static; } }
+</style>

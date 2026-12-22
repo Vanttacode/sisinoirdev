@@ -1,0 +1,16 @@
+---
+import Crumbs from './Crumbs.astro';
+import Tag from './Tag.astro';
+interface Props { crumbs: { name: string; path: string }[]; tag: string; title: string; answer?: string; lede?: string }
+const { crumbs, tag, title, answer, lede } = Astro.props;
+---
+<section class="sec" style="padding-bottom:40px"><div class="wrap">
+  <Crumbs items={crumbs} />
+  <div class="stack" style="--s:20px">
+    <Tag text={tag} />
+    <h1>{title}</h1>
+    {answer && <p class="answer"><strong>Respuesta corta</strong>{answer}</p>}
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</div></section>

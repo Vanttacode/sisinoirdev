@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { SITE, wa } from '../data/site';
+import { SERVICIOS } from '../data/servicios';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div class="stack" style="--s:12px">
+      <p class="ft-brand">Sisinoir <span class="p">{'{dev}'}</span></p>
+      <p class="mute">Desarrollo de apps móviles, páginas web y software a medida. Sisi diseña, Noir programa.</p>
+      <p class="mute">{SITE.ciudad}, Chile · Atendemos a todo el país</p>
+    </div>
+    <nav aria-label="Servicios"><p class="tag"><b>{'{'}</b>servicios<b>{'}'}</b></p><ul>{SERVICIOS.map((s) => <li><a href={'/' + s.slug}>{s.nombre}</a></li>)}</ul></nav>
+    <nav aria-label="Estudio"><p class="tag"><b>{'{'}</b>estudio<b>{'}'}</b></p><ul>
+      <li><a href="/precios">Precios</a></li><li><a href="/casos">Casos</a></li><li><a href="/nosotros">Nosotros</a></li>
+      <li><a href="/blog">Blog</a></li><li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="/desarrollo-de-apps-punta-arenas">Apps en Punta Arenas</a></li>
+    </ul></nav>
+    <div><p class="tag"><b>{'{'}</b>contacto<b>{'}'}</b></p><ul>
+      <li><a href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> {SITE.telefono}</a></li>
+      <li><a href={SITE.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> {SITE.handle}</a></li>
+      <li><a href="/contacto"><Icon name="mail" size={18} /> Formulario</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap ft-bot"><p>© {year} {SITE.name}</p><p><a href="/privacidad">Privacidad</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a></p></div>
+</footer>
+<style>
+.ft { border-top: 1px solid var(--line); padding-top: 64px; background: #fff; }
+.ft-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.ft-brand { font: 700 1.5rem var(--h); letter-spacing: -.03em; }
+.ft ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.ft a { text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.ft a:hover { color: var(--pink-ink); }
+.ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 28px; margin-top: 48px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--mute); }
+@media (max-width: 860px) { .ft-in { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .ft-in { grid-template-columns: 1fr; } }
+</style>

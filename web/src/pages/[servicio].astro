@@ -1,0 +1,87 @@
+---
+// Página de cada servicio: respuesta directa, qué incluye, para quién, precio, artículos y preguntas frecuentes.
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import PostCard from '../components/PostCard.astro';
+import { SERVICIOS, type Servicio } from '../data/servicios';
+import { getPosts } from '../data/blog';
+import { wa, PRECIOS } from '../data/site';
+import { servicioLd, faqPage, migas } from '../data/schema';
+
+export function getStaticPaths() {
+  return SERVICIOS.map((s) => ({ params: { servicio: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Servicio };
+const posts = (await getPosts()).filter((p) => p.data.pilar === s.pilar).slice(0, 3);
+const otros = SERVICIOS.filter((x) => x.slug !== s.slug);
+const crumbs = [{ name: s.nombre, path: '/' + s.slug }];
+---
+<Base title={s.title} description={s.description} image={`/og/${s.slug}.png`} schema={[servicioLd(s), faqPage(s.faq), migas(crumbs)]}>
+  <section class="sec" style="padding-bottom:48px"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="stack" style="--s:22px">
+      <Tag text={s.corto.toLowerCase()} />
+      <h1>{s.h1}</h1>
+      <p class="answer"><strong>Respuesta corta</strong>{s.respuesta}</p>
+      <div class="btns">
+        <a class="btn pink" href={wa(`Hola Sisinoir Dev, quiero cotizar: ${s.nombre}`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Cotizar por WhatsApp</a>
+        <a class="btn ghost" href="/precios">Ver precios</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec paper" aria-labelledby="inc"><div class="wrap">
+    <h2 id="inc">¿Qué incluye?</h2>
+    <div class="grid" style="--min:300px;margin-top:32px">{s.incluye.map((i) => <div class="card"><h3>{i.t}</h3><p class="mute" style="margin-top:8px">{i.d}</p></div>)}</div>
+  </div></section>
+
+  {s.tipos && (
+    <section class="sec" aria-labelledby="tip"><div class="wrap">
+      <h2 id="tip">¿Qué tipo de app necesitas?</h2>
+      <p class="lede" style="margin-top:14px">Te recomendamos la opción más simple que resuelva tu problema. A veces no es una app nativa.</p>
+      <div class="grid" style="--min:280px;margin-top:32px">{s.tipos.map((t, k) => <div class="card" style={k === 0 ? 'border-color:var(--ink)' : ''}><p class="tag"><b>0{k + 1}</b></p><h3 style="margin-top:10px">{t.t}</h3><p class="mute" style="margin-top:8px">{t.d}</p></div>)}</div>
+      <p style="margin-top:22px"><a href="/blog/app-nativa-o-web-app">Cómo elegir entre app nativa y web app →</a></p>
+    </div></section>
+  )}
+
+  <section class="sec ink" aria-labelledby="pre"><div class="wrap two">
+    <div class="stack">
+      <Tag text="precio" />
+      <h2 id="pre">{s.precioTexto}</h2>
+      <p class="lede">{s.desde ? PRECIOS.nota : 'Entregamos una propuesta con precio cerrado y plazo por escrito antes de empezar.'}</p>
+      <div class="btns" style="margin-top:24px"><a class="btn pink" href="/precios#cotizador">Usar el cotizador</a></div>
+    </div>
+    <div class="stack">
+      <h3>Ideal para</h3>
+      <ul class="check">{s.paraQuien.map((p) => <li>{p}</li>)}</ul>
+      <h3 style="margin-top:30px">Tecnologías</h3>
+      <p class="mute">{s.stack.join(' · ')}</p>
+    </div>
+  </div></section>
+
+  {posts.length > 0 && (
+    <section class="sec" aria-labelledby="art"><div class="wrap">
+      <h2 id="art">Guías sobre {s.corto.toLowerCase()}</h2>
+      <div class="grid" style="--min:300px;margin-top:32px">{posts.map((p) => <PostCard post={p} />)}</div>
+    </div></section>
+  )}
+
+  <Faq items={s.faq} />
+
+  <section class="sec paper" aria-labelledby="otr"><div class="wrap">
+    <h2 id="otr">Otros servicios</h2>
+    <div class="grid" style="--min:200px;margin-top:28px">{otros.map((o) => <a class="card svc-l" href={'/' + o.slug}><Icon name={o.icon} size={28} /><span>{o.nombre}</span></a>)}</div>
+  </div></section>
+
+  <Cta msg={`Hola Sisinoir Dev, quiero cotizar: ${s.nombre}`} />
+</Base>
+<style>
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+.svc-l { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+.svc-l:hover { border-color: var(--ink); }
+</style>

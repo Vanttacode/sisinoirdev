@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import PostCard from '../components/PostCard.astro';
+import { SERVICIOS } from '../data/servicios';
+import { SITE, PRECIOS, CASOS, clp, wa } from '../data/site';
+import { getPosts } from '../data/blog';
+import { faqPage } from '../data/schema';
+
+const posts = (await getPosts()).slice(0, 3);
+const faq = [
+  { q: '¿Qué hace Sisinoir Dev?', a: `Sisinoir Dev es un estudio de desarrollo de ${SITE.ciudad}, Chile, que diseña y programa apps móviles para Android e iPhone, páginas web y software a medida, además de soluciones con inteligencia artificial e integración de sistemas. Trabajamos con empresas de todo Chile.` },
+  { q: '¿Cuánto cuesta una app con Sisinoir Dev?', a: `Desde ${clp(PRECIOS.app)} + IVA para Android e iPhone, con panel de administración y publicación en Google Play incluidos. El precio final depende de funciones como pagos, cuentas de usuario o integraciones.` },
+  { q: '¿Cuánto cuesta una página web?', a: `Desde ${clp(PRECIOS.web)} + IVA en pago único, sin mensualidad obligatoria. El hosting parte en ${clp(PRECIOS.hosting)} al año.` },
+  { q: '¿Trabajan solo en Punta Arenas?', a: 'No. Estamos en Punta Arenas y trabajamos de forma remota con clientes de todo Chile: reuniones por videollamada, avances semanales y entregas en línea.' },
+  { q: '¿El código y las cuentas quedan a mi nombre?', a: 'Sí. Las cuentas de Google Play, Apple, dominio y hosting quedan a nombre de tu empresa y te entregamos el código fuente.' },
+];
+const pasos = [
+  ['Conversación', 'Entendemos tu idea y te decimos con honestidad si conviene una app, una web o algo más simple.'],
+  ['Propuesta cerrada', 'Pantallas, funciones, precio y plazo por escrito. Sin sorpresas.'],
+  ['Diseño', 'Sisi dibuja cada pantalla. Tú apruebas antes de programar.'],
+  ['Desarrollo', 'Noir programa. Ves avances funcionando cada semana.'],
+  ['Publicación', 'Publicamos en las tiendas o en tu dominio y te entregamos el código.'],
+];
+---
+<Base title="Desarrollo de apps móviles, páginas web y software a medida en Chile" description={SITE.description} schema={[faqPage(faq)]}>
+  <section class="hero"><div class="wrap hero-in">
+    <div class="stack" style="--s:22px">
+      <Tag text="estudio de desarrollo · chile" />
+      <h1>Diseñamos y programamos <em class="p">apps</em>, webs y software.</h1>
+      <p class="lede">Apps para Android e iPhone desde <strong>{clp(PRECIOS.app)} + IVA</strong>, páginas web rápidas y sistemas a medida para empresas de todo Chile. Simple por fuera, bien hecho por dentro.</p>
+      <div class="btns">
+        <a class="btn pink" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Cuéntanos tu idea</a>
+        <a class="btn ghost" href="/aplicaciones-moviles">Ver apps móviles</a>
+      </div>
+      <ul class="proof">
+        <li><Icon name="phone" size={18} /> Android + iPhone, un solo desarrollo</li>
+        <li><Icon name="rocket" size={18} /> Publicación en Google Play incluida</li>
+        <li><Icon name="lock" size={18} /> El código es tuyo</li>
+      </ul>
+    </div>
+    <HeroArt />
+  </div></section>
+
+  <section class="sec paper" aria-labelledby="que"><div class="wrap">
+    <div class="intro">
+      <h2 id="que">Un estudio, cinco formas de hacer crecer tu negocio</h2>
+      <p class="answer"><strong>En pocas palabras</strong>Sisinoir Dev desarrolla apps móviles, páginas web y software a medida desde {SITE.ciudad} para todo Chile. Las apps son nuestro foco principal: usamos Flutter para crear una sola app que funciona en Android e iPhone, con precios desde {clp(PRECIOS.app)} + IVA.</p>
+    </div>
+    <ol class="svcs">
+      {SERVICIOS.map((s, k) => (
+        <li class={k === 0 ? 'main' : ''}>
+          <a href={'/' + s.slug}>
+            <span class="n">0{k + 1}</span>
+            <Icon name={s.icon} size={k === 0 ? 34 : 28} />
+            <span class="t">{s.nombre}</span>
+            <span class="d">{s.respuesta.split('. ')[0].replace(/^Sisinoir Dev /, '').replace(/^\w/, (c) => c.toUpperCase())}.</span>
+            <span class="pr">{s.desde ? 'desde ' + clp(s.desde) : 'a medida'}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+
+  <section class="sec ink" aria-labelledby="apps"><div class="wrap apps">
+    <div class="stack" style="--s:20px">
+      <Tag text="apps primero" />
+      <h2 id="apps">Tu negocio en el bolsillo de tus clientes.</h2>
+      <p class="lede">Una app para Android e iPhone con pedidos, reservas, pagos y notificaciones, más un panel para administrarla. En Chile una app a medida suele costar entre $2 y $10 millones: nosotros partimos en una fracción.</p>
+      <ul class="check">
+        <li>Un solo código en Flutter para las dos tiendas</li>
+        <li>Panel de administración incluido</li>
+        <li>Pagos con Transbank, Mercado Pago o Flow</li>
+        <li>Cuentas de desarrollador y código a tu nombre</li>
+      </ul>
+    </div>
+    <div class="price card">
+      <p class="mute" style="font-family:var(--m)">desde</p>
+      <p class="big">{clp(PRECIOS.app)}</p>
+      <p style="font-family:var(--m);color:var(--pink)">+ IVA · Android e iPhone</p>
+      <div class="btns" style="margin-top:22px"><a class="btn pink" href="/precios#cotizador">Cotizar mi app</a><a class="btn ghost" href="/aplicaciones-moviles">Ver más</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" aria-labelledby="proc"><div class="wrap">
+    <Tag text="proceso" />
+    <h2 id="proc" style="margin-top:14px">Así trabajamos: Sisi diseña, Noir programa</h2>
+    <ol class="steps">{pasos.map(([t, d], k) => <li><span class="n">0{k + 1}</span><h3>{t}</h3><p class="mute">{d}</p></li>)}</ol>
+  </div></section>
+
+  <section class="sec paper" aria-labelledby="cas"><div class="wrap">
+    <Tag text="casos" />
+    <h2 id="cas" style="margin-top:14px">Proyectos reales, en producción</h2>
+    <div class="grid" style="--min:260px;margin-top:32px">{CASOS.map((c) => <div class="card"><p class="tag"><b>{'{'}</b>{c.tipo.toLowerCase()}<b>{'}'}</b></p><h3 style="margin-top:10px">{c.nombre}</h3><p class="mute" style="margin-top:6px">{c.resumen}</p></div>)}</div>
+    <p style="margin-top:24px"><a href="/casos">Ver todos los casos →</a></p>
+  </div></section>
+
+  <section class="sec" aria-labelledby="blg"><div class="wrap">
+    <Tag text="blog" />
+    <h2 id="blg" style="margin-top:14px">Guías para decidir antes de invertir</h2>
+    <div class="grid" style="--min:300px;margin-top:32px">{posts.map((p) => <PostCard post={p} />)}</div>
+    <p style="margin-top:24px"><a href="/blog">Ir al blog →</a></p>
+  </div></section>
+
+  <Faq items={faq} />
+  <Cta />
+</Base>
+<style>
+.hero { padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 112px); overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.proof { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .95rem; color: var(--ink-2); }
+.proof li { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; } }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+@media (max-width: 860px) { .intro { grid-template-columns: 1fr; gap: 20px; } }
+.svcs { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1.5px solid var(--line); }
+.svcs a { display: grid; grid-template-columns: 48px 40px minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 18px; align-items: center; padding: 24px 6px; border-bottom: 1.5px solid var(--line); text-decoration: none; transition: background .15s, padding .15s; }
+.svcs a:hover { background: #fff; padding-inline: 18px; }
+.svcs .n { font: 500 .85rem var(--m); color: var(--mute); }
+.svcs .main .n { color: var(--pink-ink); }
+.svcs .t { font: 700 1.4rem/1.15 var(--h); letter-spacing: -.03em; }
+.svcs .main .t { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.svcs .d { color: var(--ink-2); font-size: .95rem; }
+.svcs .pr { font: 700 1rem var(--h); white-space: nowrap; }
+@media (max-width: 860px) { .svcs a { grid-template-columns: 36px 1fr auto; } .svcs a > svg { display: none; } .svcs .d, .svcs .pr { grid-column: 2 / -1; } .svcs .t { grid-column: 2 / -1; } }
+.apps { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
+.price .big { font: 700 clamp(2.6rem, 6vw, 4rem)/1 var(--h); letter-spacing: -.05em; margin: 6px 0 10px; }
+@media (max-width: 860px) { .apps { grid-template-columns: 1fr; } }
+.steps { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.steps li { border-top: 3px solid var(--ink); padding-top: 18px; }
+.steps li:last-child { border-color: var(--pink); }
+.steps .n { font: 500 .85rem var(--m); color: var(--mute); }
+.steps h3 { margin: 8px 0; }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+</style>

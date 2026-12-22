@@ -1,0 +1,69 @@
+{
+  "_nota": "Fuente única de textos y precios. Edita y corre `node instagram/src/render.cjs` para regenerar todo.",
+  "marca": "Sisinoir Dev",
+  "handle": "@sisinoir.dev",
+  "ciudad": "Punta Arenas",
+  "whatsapp": "+56 9 3776 6334",
+  "notaPrecios": "Valores + IVA. 40% al empezar, el resto contra entrega.",
+  "servicios": [
+    {
+      "id": "apps",
+      "orden": 1,
+      "nombre": "Aplicaciones móviles",
+      "corto": "Apps",
+      "claim": "Tu negocio en el bolsillo de tus clientes.",
+      "desde": 459990,
+      "icon": "device-mobile",
+      "incluye": ["Android e iPhone con un solo desarrollo", "Panel de administración", "Pagos, reservas y notificaciones", "Publicación en Google Play incluida"]
+    },
+    {
+      "id": "web",
+      "orden": 2,
+      "nombre": "Páginas web",
+      "corto": "Web",
+      "claim": "Sitios rápidos, sin mensualidades obligatorias.",
+      "desde": 259990,
+      "icon": "world",
+      "incluye": ["Diseño a medida en Astro", "Tiendas en línea y reservas", "Optimizado para Google", "Hosting desde $29.990 al año"]
+    },
+    {
+      "id": "software",
+      "orden": 3,
+      "nombre": "Programas a medida",
+      "corto": "Software",
+      "claim": "Si tu negocio vive en planillas, vive en riesgo.",
+      "desde": null,
+      "icon": "code",
+      "incluye": ["Inventario, ventas y POS", "Paneles y reportes", "Usuarios y permisos", "En la nube o en tu oficina"]
+    },
+    {
+      "id": "ia",
+      "orden": 4,
+      "nombre": "Soluciones con IA",
+      "corto": "IA",
+      "claim": "IA que resuelve algo real, no una demo.",
+      "desde": null,
+      "icon": "sparkles",
+      "incluye": ["Chatbots y agentes en WhatsApp", "Automatización de tareas", "IA dentro de tu web o app", "Visión y sensores en terreno"]
+    },
+    {
+      "id": "integraciones",
+      "orden": 5,
+      "nombre": "Integración de tecnologías",
+      "corto": "Integraciones",
+      "claim": "Que tus sistemas se hablen entre ellos.",
+      "desde": null,
+      "icon": "plug-connected",
+      "incluye": ["Pagos: Transbank, Mercado Pago, Flow", "Facturación e inventario", "WhatsApp, correo y planillas", "Hardware: máquinas, tótems, sensores"]
+    }
+  ],
+  "casos": [
+    { "nombre": "Milodón Vending", "tipo": "App Android + panel web", "resumen": "Operación de máquinas expendedoras desde el celular." },
+    { "nombre": "Un Millón de Flores", "tipo": "Tienda + app Android", "resumen": "Miel cruda: tienda en línea y app en Flutter que comparten todo." },
+    { "nombre": "Ubikapp", "tipo": "Plataforma", "resumen": "Tienda online, POS e inventario real en un solo panel." },
+    { "nombre": "Famlog", "tipo": "App", "resumen": "Bitácora familiar para coordinar la crianza entre cuidadores." },
+    { "nombre": "Dos Patitas", "tipo": "Tienda en línea", "resumen": "E-commerce con panel de administración propio." },
+    { "nombre": "PodoGo!", "tipo": "Sitio + agenda", "resumen": "Reservas en línea para podología a domicilio." }
+  ],
+  "mercadoApp": "Una app a medida en Chile suele cotizarse entre $2.000.000 y $10.000.000."
+}

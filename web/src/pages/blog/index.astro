@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Tag from '../../components/Tag.astro';
+import PostCard from '../../components/PostCard.astro';
+import Cta from '../../components/Cta.astro';
+import { getPosts } from '../../data/blog';
+import { migas } from '../../data/schema';
+import { abs } from '../../data/site';
+const posts = await getPosts();
+const crumbs = [{ name: 'Blog', path: '/blog' }];
+const lista = { '@type': 'Blog', '@id': abs('/blog') + '#blog', name: 'Blog de Sisinoir Dev', inLanguage: 'es-CL', blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: abs('/blog/' + p.id), datePublished: p.data.publishedAt.toISOString() })) };
+---
+<Base title="Blog: guías de apps, páginas web y software para negocios" description="Guías claras sobre cuánto cuesta una app o una web en Chile, cómo elegir tecnología, publicar en las tiendas y usar inteligencia artificial en tu negocio." schema={[lista, migas(crumbs)]}>
+  <section class="sec"><div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="stack" style="--s:18px">
+      <Tag text="blog" />
+      <h1>Guías para decidir mejor antes de invertir en tecnología</h1>
+      <p class="lede">Precios reales, comparaciones honestas y respuestas directas. Escribimos lo que nos preguntan nuestros clientes.</p>
+    </div>
+    <div class="grid" style="--min:320px;margin-top:48px">{posts.map((p) => <PostCard post={p} h="h2" />)}</div>
+  </div></section>
+  <Cta />
+</Base>
