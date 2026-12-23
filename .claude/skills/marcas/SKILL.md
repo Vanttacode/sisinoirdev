@@ -21,6 +21,7 @@ Cada negocio tiene una ficha en esta carpeta: `{negocio}.md`.
 
 - **Hashtags siempre en minúscula**: `#puntaarenas`, `#soporteti`. Nunca
   `#PuntaArenas`.
+- **Videos**: primero guion y prompts para Gemini (`edicion/gemini.md`); el usuario manda los clips y se editan con `/edicion`. vidIQ solo si lo pide.
 - **No inventar** cifras, clientes, testimonios ni resultados. Si hace falta,
   se marca "caso de ejemplo" o se pide el dato real.
 - Antes de **publicar o programar** en redes: mostrar el borrador (texto,

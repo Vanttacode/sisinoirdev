@@ -10,7 +10,18 @@ description: >-
 
 # /explainer
 
-## Guion
+
+## Modo por defecto: Gemini + edición (sin créditos)
+
+1. Lee la ficha de la marca (`marcas/`).
+2. Entrega el **guion** y **un prompt de Gemini por escena**, listos para
+   copiar, siguiendo `edicion/gemini.md`. Esto va SIEMPRE primero.
+3. El usuario genera los clips en Gemini y los adjunta.
+4. Edición final con `/edicion` (textos, cierre de marca, subtítulos, música).
+
+Solo usa la generación de vidIQ (abajo) si el usuario lo pide: gasta créditos.
+
+## Guion (vale para los dos modos)
 
 1. Pregunta "¿Qué pasaría si...?" ligada al dolor del cliente. Ej.: "¿Qué
    pasaría si mañana te roban el notebook de la empresa?"
@@ -27,7 +38,9 @@ description: >-
   Úsalos como protagonistas en sus videos.
 - **Motion explicativo** sin personajes: usa `/motion` con íconos y diagramas.
 
-## Producción
+## Con vidIQ (gasta créditos, solo si lo piden)
+
+### Producción
 
 1. Genera primero la imagen del personaje (`vidiq_image_generate`) y
    apruébala con el usuario. Esa imagen va como `ingredients` en todas las

@@ -12,7 +12,20 @@ description: >-
 Clip de 5 a 15 s (o varias escenas) generado con los modelos de video de
 vidIQ (`vidiq_generate_video`). Cuesta créditos: siempre cotiza primero.
 
-## Pasos
+
+## Modo por defecto: Gemini + edición (sin créditos)
+
+1. Lee la ficha de la marca (`marcas/`).
+2. Entrega el **guion** y **un prompt de Gemini por escena**, listos para
+   copiar, siguiendo `edicion/gemini.md`. Esto va SIEMPRE primero.
+3. El usuario genera los clips en Gemini y los adjunta.
+4. Edición final con `/edicion` (textos, cierre de marca, subtítulos, música).
+
+Solo usa la generación de vidIQ (abajo) si el usuario lo pide: gasta créditos.
+
+## Con vidIQ (gasta créditos, solo si lo piden)
+
+### Pasos
 
 1. **Ficha de marca** en `.claude/skills/marcas/`: tono, paleta y qué NO
    puede aparecer.
@@ -28,7 +41,7 @@ vidIQ (`vidiq_generate_video`). Cuesta créditos: siempre cotiza primero.
 4. **Cotiza** con `quoteOnly: true`, muestra precio y espera el "sí".
 5. Genera, revisa el resultado y recién ahí sigue con más escenas.
 
-## Reglas
+## Reglas (siempre)
 
 - 9:16 para reels, 16:9 para web o YouTube.
 - Nunca personas reales ni marcas de otros (logos, productos) sin permiso.

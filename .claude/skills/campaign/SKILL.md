@@ -13,7 +13,20 @@ Un concepto, varias piezas. Mezcla imágenes generadas
 (`vidiq_image_generate`), clips (`/animation`) y diseño propio (los
 `posts.cjs` y `/motion`).
 
-## Pasos
+
+## Modo por defecto: Gemini + edición (sin créditos)
+
+1. Lee la ficha de la marca (`marcas/`).
+2. Entrega el **guion** y **un prompt de Gemini por escena**, listos para
+   copiar, siguiendo `edicion/gemini.md`. Esto va SIEMPRE primero.
+3. El usuario genera los clips en Gemini y los adjunta.
+4. Edición final con `/edicion` (textos, cierre de marca, subtítulos, música).
+
+Solo usa la generación de vidIQ (abajo) si el usuario lo pide: gasta créditos.
+
+## Con vidIQ (gasta créditos, solo si lo piden)
+
+### Pasos
 
 1. **Concepto en una línea**: qué siente el cliente con la marca, no qué
    vende. Ej. TI Magallanes: "la oficina que funciona sola".
@@ -30,7 +43,7 @@ Un concepto, varias piezas. Mezcla imágenes generadas
    usando la héroe como `ingredients` para que todo combine.
 5. Textos de cada pieza con `/ig-caption`, revisados con `/ig-human`.
 
-## Reglas
+## Reglas (siempre)
 
 - Estética local real: si el negocio está en Punta Arenas, se ve como
   Punta Arenas (viento, luz baja, calles, el Estrecho), no como París.

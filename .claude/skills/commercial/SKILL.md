@@ -9,7 +9,18 @@ description: >-
 
 # /commercial
 
-## Guion (antes de generar nada)
+
+## Modo por defecto: Gemini + edición (sin créditos)
+
+1. Lee la ficha de la marca (`marcas/`).
+2. Entrega el **guion** y **un prompt de Gemini por escena**, listos para
+   copiar, siguiendo `edicion/gemini.md`. Esto va SIEMPRE primero.
+3. El usuario genera los clips en Gemini y los adjunta.
+4. Edición final con `/edicion` (textos, cierre de marca, subtítulos, música).
+
+Solo usa la generación de vidIQ (abajo) si el usuario lo pide: gasta créditos.
+
+## Guion (vale para los dos modos)
 
 Estructura de 20–30 s:
 
@@ -24,7 +35,9 @@ Estructura de 20–30 s:
 Escribe la voz en off completa (≈2,5 palabras por segundo) y muéstrala junto
 al guion para aprobarla.
 
-## Producción
+## Con vidIQ (gasta créditos, solo si lo piden)
+
+### Producción
 
 1. Escenas con `vidiq_generate_video` (`scenes`, 9:16 para redes, 16:9 para
    YouTube o web). Personajes consistentes con `ingredients`.
